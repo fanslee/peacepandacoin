@@ -38,8 +38,27 @@
     <h2>Data Deletion</h2>
     <p>You can clear browser site data to delete local progress and ad consent records. If accounts, cloud saves, or backend services are added in the future, we will add account deletion, data export, and data deletion processes.</p>
     <h2>Contact Us</h2>
-    <p>Before launch, please add the operating entity, contact email, and process for handling data requests.</p>
+    <p>Questions about this policy, your local game data, or ad consent? Email <a class="c-mail" href="#" data-e="ZG9AZmFuc2xlZS5jb20="></a> and we will reply within 7 business days.</p>
+    <p>PeacePandaCoin is an independent free web game published by the PeacePandaCoin team.</p>
   </div>
 </main>
+<script>
+(function () {
+  document.querySelectorAll('a.c-mail').forEach(function (a) {
+    var addr = '';
+    try { addr = atob(a.dataset.e || ''); } catch (e) {}
+    if (!addr) return;
+    a.textContent = addr;
+    a.setAttribute('aria-label', 'Email ' + addr);
+    a.addEventListener('pointerenter', function () {
+      if (a.getAttribute('href') === '#') a.href = 'mailto:' + addr;
+    }, { once: true });
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      location.href = 'mailto:' + addr;
+    });
+  });
+})();
+</script>
 </body>
 </html>

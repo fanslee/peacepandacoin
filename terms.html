@@ -43,7 +43,27 @@
     <p>The game is provided “as is.” To the extent permitted by law, the operator is not responsible for losses caused by network failures, browser compatibility issues, device problems, ad service errors, local data loss, or interruptions to third-party services.</p>
     <h2>Updates</h2>
     <p>Game features, ad configuration, and legal terms may change. Material changes will be announced in the game, the project repository, or the official page.</p>
+    <h2>Contact Us</h2>
+    <p>For questions about these terms, email <a class="c-mail" href="#" data-e="ZG9AZmFuc2xlZS5jb20="></a>.</p>
   </div>
 </main>
+<script>
+(function () {
+  document.querySelectorAll('a.c-mail').forEach(function (a) {
+    var addr = '';
+    try { addr = atob(a.dataset.e || ''); } catch (e) {}
+    if (!addr) return;
+    a.textContent = addr;
+    a.setAttribute('aria-label', 'Email ' + addr);
+    a.addEventListener('pointerenter', function () {
+      if (a.getAttribute('href') === '#') a.href = 'mailto:' + addr;
+    }, { once: true });
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      location.href = 'mailto:' + addr;
+    });
+  });
+})();
+</script>
 </body>
 </html>
