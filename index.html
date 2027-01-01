@@ -220,6 +220,8 @@
     .travel-item:hover .travel-logo { border-style: solid; border-color: var(--green-mid); color: var(--green); box-shadow: 0 10px 22px rgba(20,83,45,.14); }
     .travel-item span { font-size: 10.5px; letter-spacing: .04em; text-align: center; line-height: 1.3; }
     .travel-item em { font-style: normal; display: block; font-size: 9.5px; color: #b3c1b6; }
+    .travel-note { flex: 1 1 100%; margin: 0; font-size: 11px; line-height: 1.6; color: #9aa89b; }
+    .travel-note em { font-style: normal; font-weight: 600; color: var(--green-mid); }
     /* logo slot: letters show until you drop a real file into /assets/sol/ */
     .travel-logo { position: relative; overflow: hidden; }
     .travel-logo i { font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: #9db2a3; }
@@ -743,34 +745,68 @@
 
       <p class="zoo-foot">Japan has kept no giant pandas since Xiao Xiao and Lei Lei flew home in January 2026, and France's Beauval sent its twins back in December 2026. Sources: PandaStudbook registry update 27 Dec 2026; PandaCommon country census 2026; year-end panda reports, December 2026.</p>
 
-      <!-- ===== Travel partners (CPS slots) ===== -->
+      <!-- ===================================================================
+           ===== Travel partners (CPS slots) ================================
+           ===================================================================
+           GO LIVE (same 3 steps for every slot):
+             1) replace href="#" with the tracking / affiliate URL
+             2) add  target="_blank"
+             3) change <em>coming soon</em> to <em>via Brand</em>
+
+           PLANNED PROGRAM PER SLOT (commission / cookie checked 2027-01):
+             01 flights   Trip.com Partners      up to ~7% hotels, 30d   https://www.trip.com/partners/
+                          fallback: Expedia Group  up to 4%, 7d        https://creator.expediagroup.com/affiliates
+                          fallback: Aviasales via Travelpayouts  1.1-1.3%, 30d
+             02 hotels    Agoda                  4-5% tiered, 1d        https://partners.agoda.com/
+                          fallback: Booking.com via CJ  4%, session-only (no cookie)
+                          https://www.cj.com/en-gb/publisher/partners/booking.com/sign-up
+             03 tours     GetYourGuide           8%+, 31d               https://partner.getyourguide.com/
+                          fallback: Klook  https://affiliate.klook.com/
+                          fallback: KKday  https://kkpartners.kkday.com/
+             04 trains    Trainline              up to 4%, 30d          https://www.thetrainline.com/about-us/partnerships
+                          fallback: Omio  https://www.omio.co.uk/corporate/omio-b2b/
+             05 esim      Airalo (Impact)        15% new / 10% repeat, 30d
+                          https://www.airalo.com/m/resources/airalo-affiliate-program
+
+           One account covers many of the above: Travelpayouts
+             https://passport.travelpayouts.com/registration
+           Keep rel="sponsored nofollow noopener" on every outbound paid link.
+           =================================================================== -->
       <div class="travel">
         <div class="travel-copy">
           <h3>Plan the trip</h3>
-          <p>Partner travel desks for the zoos above. Slots are reserved — links go live one by one.</p>
+          <p>Partner travel desks for the zoos above. Flights are live — the other desks follow one by one.</p>
         </div>
         <div class="travel-list">
-          <a class="travel-item" href="#" data-cps="flights" rel="sponsored nofollow noopener" aria-label="Flights partner">
+          <!-- slot 01 · flights · LIVE — Trip.com long affiliate link (no Linkhub short code, so the URL never changes).
+               Params: Allianceid=5846562 / SID=158296825 are the commission keys — never delete them.
+               trip_sub1 = brand, trip_sub2 = placement. Change only trip_sub2 to tell placements apart. -->
+          <a class="travel-item" href="https://www.trip.com/?Allianceid=5846562&amp;SID=158296825&amp;trip_sub1=peacepandacoin&amp;trip_sub2=home-flights" target="_blank" data-cps="flights" data-partner="trip.com" rel="sponsored nofollow noopener" aria-label="Book flights on Trip.com">
             <span class="travel-logo">✈</span>
-            <span>Flights<em>slot 01</em></span>
+            <span>Flights<em>Trip.com</em></span>
           </a>
-          <a class="travel-item" href="#" data-cps="hotels" rel="sponsored nofollow noopener" aria-label="Hotels partner">
+          <!-- slot 02 · hotels · Agoda (fallback: Booking.com via CJ, session-only tracking) -->
+          <a class="travel-item" href="#" target="_blank" data-cps="hotels" data-partner="agoda" rel="sponsored nofollow noopener" aria-label="Hotels partner">
             <span class="travel-logo">🏨</span>
-            <span>Hotels<em>slot 02</em></span>
+            <span>Hotels<em>coming soon</em></span>
           </a>
-          <a class="travel-item" href="#" data-cps="tours" rel="sponsored nofollow noopener" aria-label="Panda tours partner">
+          <!-- slot 03 · tours · GetYourGuide (fallback: Klook / KKday) -->
+          <a class="travel-item" href="#" target="_blank" data-cps="tours" data-partner="getyourguide" rel="sponsored nofollow noopener" aria-label="Panda tours partner">
             <span class="travel-logo">🐾</span>
-            <span>Panda tours<em>slot 03</em></span>
+            <span>Panda tours<em>coming soon</em></span>
           </a>
-          <a class="travel-item" href="#" data-cps="trains" rel="sponsored nofollow noopener" aria-label="Trains partner">
+          <!-- slot 04 · trains · Trainline (fallback: Omio) -->
+          <a class="travel-item" href="#" target="_blank" data-cps="trains" data-partner="trainline" rel="sponsored nofollow noopener" aria-label="Trains partner">
             <span class="travel-logo">🚄</span>
-            <span>Trains<em>slot 04</em></span>
+            <span>Trains<em>coming soon</em></span>
           </a>
-          <a class="travel-item" href="#" data-cps="esim" rel="sponsored nofollow noopener" aria-label="eSIM partner">
+          <!-- slot 05 · esim · Airalo via Impact (15% new customer / 10% repeat, 30d) -->
+          <a class="travel-item" href="#" target="_blank" data-cps="esim" data-partner="airalo" rel="sponsored nofollow noopener" aria-label="eSIM partner">
             <span class="travel-logo">📶</span>
-            <span>eSIM<em>slot 05</em></span>
+            <span>eSIM<em>coming soon</em></span>
           </a>
         </div>
+        <p class="travel-note">Paid partner links are marked <em>sponsored</em> and open in a new tab. We may earn a commission when you book — the price you pay stays the same.</p>
       </div>
     </div>
   </section>
