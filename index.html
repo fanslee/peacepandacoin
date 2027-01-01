@@ -140,6 +140,12 @@
     .core-thumb i:nth-child(1) { background: #00e5ff; }
     .core-thumb i:nth-child(2) { background: #ff2d95; }
     .core-thumb i:nth-child(3) { background: #7a5cff; }
+    /* core card art: full figure, never cropped */
+    .game-live.is-compact img.core-art {
+      object-fit: contain; padding: 4px;
+      background: radial-gradient(circle at 50% 36%, #1b2342, #090c15 80%);
+      box-shadow: inset 0 0 40px rgba(0,229,255,.14), inset 0 0 0 1px #1e2a42;
+    }
 
     /* ---------- coin ---------- */
     .coin-band { margin-top: 82px; background: linear-gradient(135deg, #123f26, #1f7a4d 68%, #2f9a63); border-radius: 28px; color: #fff; padding: 46px 46px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; box-shadow: 0 30px 60px rgba(20,83,45,.26); }
@@ -214,6 +220,14 @@
     .travel-item:hover .travel-logo { border-style: solid; border-color: var(--green-mid); color: var(--green); box-shadow: 0 10px 22px rgba(20,83,45,.14); }
     .travel-item span { font-size: 10.5px; letter-spacing: .04em; text-align: center; line-height: 1.3; }
     .travel-item em { font-style: normal; display: block; font-size: 9.5px; color: #b3c1b6; }
+    /* on-chain PPC band — same shell as .travel, wider copy column */
+    .travel-token-band .travel-copy { flex: 1 1 430px; }
+    .travel-token-band .travel-copy p { max-width: 42em; }
+    .travel-mini { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; color: #9daea1; }
+    .travel-sol { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+    .travel-sol a { font-size: 12.5px; font-weight: 600; color: var(--green); text-decoration: none; border-bottom: 1px solid rgba(20,83,45,.3); padding-bottom: 1px; }
+    .travel-sol a:hover { border-bottom-color: var(--green); }
+    .travel-sol code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--muted); background: rgba(20,83,45,.07); border-radius: 6px; padding: 4px 8px; word-break: break-all; }
     @media (max-width: 940px) {
       .zoo-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
       .pillars { padding-top: 46px; }
@@ -289,7 +303,7 @@
           <a class="btn btn-primary" href="./match3/">Play Match-3 · Free</a>
           <a class="btn btn-ghost" href="#zoos">Explore the panda zoos</a>
         </div>
-        <p class="hero-note">No download, no purchase, no wallet. Panda merch comes later — nothing to buy today.</p>
+        <p class="hero-note">No download, no purchase, no wallet to play. Panda merch comes later — nothing to buy today.</p>
       </div>
       <figure class="hero-figure">
         <img src="./assets/peace-ambassador.webp" alt="Peace Panda holding a white dove and an olive branch, with the Earth and symbols of the three peaces" />
@@ -374,7 +388,7 @@
       <div class="games">
         <div class="live-stack">
           <a class="game-live" href="./match3/">
-            <img src="./assets/panda.webp" alt="PeacePandaCoin match-3 game" />
+            <img src="./assets/coin-logo.jpg" alt="Panda Match-3 — panda coin logo" />
             <div>
               <span class="tag tag-live">Live · Peace with yourself</span>
               <h3>Panda Match-3</h3>
@@ -384,7 +398,7 @@
           </a>
 
           <a class="game-live is-compact" href="./core/">
-            <span class="core-thumb" aria-hidden="true"><i></i><i></i><i></i></span>
+            <img class="core-art" src="./assets/huahua-core.png" alt="Peace Core: Black Rain — armoured pandas in a neon arena" />
             <div>
               <span class="tag tag-live">Live · Peace with others</span>
               <h3>Peace Core: Black Rain</h3>
@@ -428,13 +442,49 @@
       <div class="coin-band">
         <div>
           <h2>What is PPC?</h2>
-          <p>PPC is PeacePandaCoin — one coin, one panda, one planet. It is not money and cannot be bought, sold, or cashed out. It only tracks how much peace you have practised, and it unlocks items inside the games.</p>
+          <p>PPC is PeacePandaCoin — one coin, one panda, one planet. Inside the games it behaves like points: you earn it by practising peace, and it unlocks items. The same name also lives on Solana as a community meme coin that anyone can trade — it has no intrinsic value and promises no return.</p>
         </div>
         <div class="coin-stats">
           <div class="coin-stat"><b>1</b><span>coin per peace</span></div>
           <div class="coin-stat"><b>3</b><span>kinds of peace</span></div>
           <div class="coin-stat"><b>0</b><span>paywalls, ever</span></div>
         </div>
+      </div>
+
+      <!-- ===== On-chain PPC · annual champions + swap desks ===== -->
+      <div class="travel travel-token-band">
+        <div class="travel-copy">
+          <h3>PPC is also a meme coin</h3>
+          <p>On Solana the ticker lives on as a community meme coin. Every year each game crowns a top three, and each of those three players receives 100,000 PPC — paid out of a total prize pool of 50,000,000 PPC. First come, first served, until the pool runs dry. Prizes are sent as plain token transfers: the winner pays the network fee, and the platform covers no gas.</p>
+          <p class="travel-mini">That is 300,000 PPC leaving the pool per game per year. No intrinsic value, no promised return, no team buyback — check the contract below before you trade, and only spend what you can lose.</p>
+          <div class="travel-sol">
+            <a href="https://solscan.io/token/8UFARHzuW1JkgEhDx67WqTdG8TpnUHfXVGEB9pdMjgn" target="_blank" rel="noopener">Contract on Solscan &rarr;</a>
+            <code>8UFARHzuW1JkgEhDx67WqTdG8TpnUHfXVGEB9pdMjgn</code>
+          </div>
+        </div>
+        <div class="travel-list">
+          <a class="travel-item" href="https://jup.ag" target="_blank" rel="noopener" aria-label="Jupiter aggregator">
+            <span class="travel-logo">🪐</span>
+            <span>Jupiter<em>swap</em></span>
+          </a>
+          <a class="travel-item" href="https://raydium.io/swap/" target="_blank" rel="noopener" aria-label="Raydium swap">
+            <span class="travel-logo">⚡</span>
+            <span>Raydium<em>swap</em></span>
+          </a>
+          <a class="travel-item" href="https://orca.so" target="_blank" rel="noopener" aria-label="Orca swap">
+            <span class="travel-logo">🐋</span>
+            <span>Orca<em>swap</em></span>
+          </a>
+          <a class="travel-item" href="https://phantom.app" target="_blank" rel="noopener" aria-label="Phantom wallet">
+            <span class="travel-logo">👻</span>
+            <span>Phantom<em>wallet</em></span>
+          </a>
+          <a class="travel-item" href="https://birdeye.so" target="_blank" rel="noopener" aria-label="Birdeye charts">
+            <span class="travel-logo">👁</span>
+            <span>Birdeye<em>charts</em></span>
+          </a>
+        </div>
+        <!-- swap a .travel-logo emoji for a real <img> when partner art arrives -->
       </div>
     </div>
   </section>
@@ -701,7 +751,7 @@
       <span class="spacer"></span>
       <span>© 2027 PeacePandaCoin</span>
     </div>
-    <p class="foot-note">PeacePandaCoin is an independent free web game project. PPC has no monetary value and cannot be exchanged for cash.</p>
+    <p class="foot-note">PeacePandaCoin is an independent free web game project. In-game PPC is points with no cash value; the on-chain $PPC is a community meme coin with no intrinsic value and no promise of return.</p>
   </div>
 </footer>
 
