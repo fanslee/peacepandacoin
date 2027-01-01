@@ -1,47 +1,703 @@
 <!doctype html>
 <html lang="en-US">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#1f8a55" />
-    <meta name="description" content="PeacePandaCoin is a cute panda match-3 web game. Peace brings more coins—match, explore, and collect rewards in a peaceful panda world." />
-    <meta name="keywords" content="PeacePandaCoin, panda game, match-3 game, puzzle game, casual game" />
-    <meta name="author" content="PeacePandaCoin" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://peacepandacoin.com/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://peacepandacoin.com/" />
-    <meta property="og:title" content="PeacePandaCoin" />
-    <meta property="og:description" content="Peace brings more coins. Play a cute panda match-3 adventure with 30 levels, stories, badges, and daily rewards." />
-    <meta property="og:image" content="https://peacepandacoin.com/panda.webp" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="PeacePandaCoin" />
-    <meta name="twitter:description" content="Peace brings more coins. Play a cute panda match-3 adventure with 30 levels, stories, badges, and daily rewards." />
-    <meta name="twitter:image" content="https://peacepandacoin.com/panda.webp" />
-    <link rel="icon" type="image/webp" href="./panda.webp" />
-    <link rel="apple-touch-icon" href="./panda.webp" />
-    <title>PeacePandaCoin | Panda Match-3 Game</title>
-    <script type="module" crossorigin src="./assets/index-nO6xzwQW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DjEwZUry.css">
-  </head>
-  <body>
-    <div id="app"></div>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied',
-        wait_for_update: 500
-      });
-    </script>
-    <!-- Google AdSense publisher ID for PeacePandaCoin -->
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6287873141294419"
-      crossorigin="anonymous"
-      data-ad-client="ca-pub-6287873141294419"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PeacePandaCoin — Love and Peace, More Coins</title>
+  <meta name="description" content="PeacePandaCoin is a home for small games about peace. Peace Panda is our world peace ambassador: peace with yourself, peace with others, peace with nature — and every peaceful act earns more coins." />
+  <meta name="keywords" content="PeacePandaCoin, panda games, match-3, peace games, browser games" />
+  <meta name="theme-color" content="#14532d" />
+  <link rel="canonical" href="https://peacepandacoin.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://peacepandacoin.com/" />
+  <meta property="og:title" content="PeacePandaCoin — Love and Peace, More Coins" />
+  <meta property="og:description" content="Peace Panda is the world peace ambassador. Three kinds of peace, one small coin: peace with yourself, with others, with nature." />
+  <meta property="og:image" content="https://peacepandacoin.com/assets/peace-ambassador.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/webp" href="./assets/panda.webp" />
+  <link rel="apple-touch-icon" href="./assets/panda.webp" />
+  <style>
+    :root {
+      --ink: #17301f;
+      --green: #14532d;
+      --green-mid: #1f7a4d;
+      --green-soft: #e7f2e9;
+      --paper: #fbf7ee;
+      --paper-2: #f4efe3;
+      --gold: #b8863b;
+      --muted: #6b7a6c;
+      --rule: rgba(23, 48, 31, .14);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      --sans: Inter, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--sans); font-size: 16px; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(1200px 600px at 80% -10%, rgba(31,122,77,.10), transparent 60%),
+        radial-gradient(900px 500px at 0% 15%, rgba(184,134,59,.08), transparent 55%);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+
+    /* ---------- top bar ---------- */
+    .topbar { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: rgba(251,247,238,.82); border-bottom: 1px solid var(--rule); }
+    .topbar-in { display: flex; align-items: center; gap: 18px; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 19px; letter-spacing: -.01em; text-decoration: none; }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(20,83,45,.22); }
+    .brand b { font-weight: 700; }
+    .brand span { color: var(--muted); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
+    nav { margin-left: auto; display: flex; gap: 26px; font-size: 13.5px; }
+    nav a { text-decoration: none; color: var(--muted); letter-spacing: .02em; }
+    nav a:hover { color: var(--green); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+      padding: 13px 24px; border-radius: 999px; border: 1px solid transparent;
+      font-weight: 700; font-size: 14.5px; text-decoration: none; cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .btn-primary { background: var(--green); color: #fff; box-shadow: 0 14px 28px rgba(20,83,45,.24); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 34px rgba(20,83,45,.3); }
+    .btn-ghost { border-color: var(--rule); color: var(--green); background: rgba(255,255,255,.6); }
+    .btn-ghost:hover { background: #fff; }
+    .topbar .btn { padding: 9px 18px; font-size: 13.5px; }
+
+    /* ---------- hero ---------- */
+    .hero { display: grid; grid-template-columns: 1fr 1.12fr; gap: 56px; align-items: center; padding: 74px 0 60px; }
+    .kicker { display: flex; align-items: center; gap: 12px; font-size: 11.5px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+    .kicker::before { content: ""; width: 36px; height: 1px; background: var(--gold); opacity: .6; }
+    h1 { font-family: var(--serif); font-size: clamp(42px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -.02em; margin: 20px 0 0; font-weight: 700; }
+    h1 em { font-style: italic; color: var(--green-mid); }
+    .hero p.lede { margin: 22px 0 0; font-size: 17.5px; color: #3d5544; max-width: 34em; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero-note { margin-top: 18px; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+    .hero-figure { position: relative; }
+    .hero-figure img { width: 100%; height: auto; display: block; border-radius: 26px; box-shadow: 0 34px 70px rgba(20,83,45,.22); }
+    .hero-seal {
+      position: absolute; left: -18px; bottom: 26px; background: var(--paper); border: 1px solid var(--rule);
+      border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 14px 30px rgba(20,83,45,.14); font-size: 12.5px; line-height: 1.35; color: var(--green);
+    }
+    .hero-seal b { font-family: var(--serif); font-size: 15px; display: block; letter-spacing: -.01em; }
+    .hero-seal i { font-style: normal; color: var(--muted); font-size: 11.5px; }
+
+    /* ---------- statement ---------- */
+    .statement { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 34px 0; margin-top: 10px; }
+    .statement p { margin: 0; font-family: var(--serif); font-size: clamp(20px, 2.4vw, 30px); line-height: 1.35; letter-spacing: -.01em; max-width: 40em; }
+    .statement p span { color: var(--green-mid); }
+    .statement small { display: block; margin-top: 12px; color: var(--muted); font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; }
+
+    /* ---------- section frame ---------- */
+    section.block { padding: 82px 0 0; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; border-bottom: 1px solid var(--rule); padding-bottom: 18px; }
+    .section-head h2 { font-family: var(--serif); font-size: clamp(26px, 3.1vw, 38px); margin: 0; letter-spacing: -.015em; font-weight: 700; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 26em; text-align: right; }
+
+    /* ---------- three peaces ---------- */
+    .peaces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 34px; }
+    .peace { padding: 6px 32px 8px 0; border-right: 1px solid var(--rule); }
+    .peace:last-child { border-right: 0; padding-right: 0; }
+    .peace + .peace { padding-left: 32px; }
+    .peace-no { font-family: var(--serif); font-size: 46px; line-height: 1; color: rgba(20,83,45,.24); letter-spacing: -.03em; }
+    .peace h3 { font-family: var(--serif); font-size: 24px; margin: 6px 0 10px; letter-spacing: -.01em; }
+    .peace h3 span { display: block; font-family: var(--sans); font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-top: 6px; font-weight: 600; }
+    .peace p { margin: 0 0 14px; font-size: 14.5px; color: #3d5544; }
+    .peace .pays { font-size: 12.5px; color: var(--green-mid); font-weight: 600; letter-spacing: .01em; padding-top: 12px; border-top: 1px solid var(--rule); }
+
+    /* ---------- games ---------- */
+    .games { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; margin-top: 34px; }
+    .game-live {
+      display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: center;
+      background: #fff; border: 1px solid var(--rule); border-radius: 24px; padding: 24px;
+      text-decoration: none; box-shadow: 0 20px 44px rgba(20,83,45,.10); transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .game-live:hover { transform: translateY(-3px); box-shadow: 0 26px 54px rgba(20,83,45,.16); }
+    .game-live img { width: 190px; height: 190px; object-fit: cover; border-radius: 18px; }
+    .tag { display: inline-block; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+    .tag-live { background: var(--green-soft); color: var(--green); }
+    .tag-soon { background: #f3ead6; color: var(--gold); }
+    .game-live h3 { font-family: var(--serif); font-size: 27px; margin: 10px 0 6px; letter-spacing: -.015em; }
+    .game-live p { margin: 0 0 14px; font-size: 14.5px; color: #3d5544; }
+    .game-live .go { font-size: 13.5px; font-weight: 700; color: var(--green-mid); }
+    .game-list { display: grid; gap: 14px; }
+    .game-soon { border: 1px dashed rgba(20,83,45,.22); border-radius: 22px; padding: 18px 20px; background: rgba(255,255,255,.55); }
+    .game-soon h4 { font-family: var(--serif); font-size: 19px; margin: 8px 0 4px; letter-spacing: -.01em; }
+    .game-soon p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* ---------- coin ---------- */
+    .coin-band { margin-top: 82px; background: linear-gradient(135deg, #123f26, #1f7a4d 68%, #2f9a63); border-radius: 28px; color: #fff; padding: 46px 46px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; box-shadow: 0 30px 60px rgba(20,83,45,.26); }
+    .coin-band h2 { font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); margin: 0 0 12px; letter-spacing: -.015em; }
+    .coin-band p { margin: 0; color: rgba(255,255,255,.86); font-size: 15px; max-width: 34em; }
+    .coin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .coin-stat b { display: block; font-family: var(--serif); font-size: 34px; line-height: 1; letter-spacing: -.02em; }
+    .coin-stat span { font-size: 11.5px; letter-spacing: .0em; color: rgba(255,255,255,.72); }
+    .coin-stat { border-left: 1px solid rgba(255,255,255,.26); padding-left: 16px; }
+
+    /* ---------- ambassador ---------- */
+    .amb { padding: 82px 0 0; }
+    .amb-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
+    .amb-figure { position: relative; }
+    .amb-figure img { width: 100%; border-radius: 24px; display: block; box-shadow: 0 26px 54px rgba(20,83,45,.18); }
+    .amb h2 { font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); margin: 0 0 14px; letter-spacing: -.015em; }
+    .amb p { margin: 0 0 14px; color: #3d5544; font-size: 15px; }
+    .amb ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .amb li { display: flex; gap: 10px; font-size: 14px; color: #3d5544; }
+    .amb li b { color: var(--green); font-weight: 700; }
+
+    /* ---------- ad / footer ---------- */
+    .ad-wrap { margin: 62px 0 0; text-align: center; }
+    .display-ad { min-height: 90px; display: grid; place-items: center; border-radius: 18px; border: 1px dashed var(--rule); color: #a9b8ab; font-size: 12px; }
+    .display-ad.ad-failed { display: none; }
+    .ad-wrap:has(.ad-failed) { display: none; }
+    footer { margin-top: 74px; border-top: 1px solid var(--rule); padding: 30px 0 46px; }
+    .foot-in { display: flex; flex-wrap: wrap; gap: 16px 26px; align-items: center; font-size: 13px; color: var(--muted); }
+    .foot-in a { text-decoration: none; }
+    .foot-in a:hover { color: var(--green); text-decoration: underline; }
+    .foot-in .spacer { margin-left: auto; }
+    .foot-note { margin: 16px 0 0; font-size: 11.5px; color: #9aa89b; letter-spacing: .01em; }
+
+    /* ---------- pillars (two core sections) ---------- */
+    .pillars { padding: 68px 0 0; }
+    .pillars-in { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .pillar { display: block; text-decoration: none; border: 1px solid var(--rule); border-radius: 26px; padding: 30px 32px 26px; background: #fff; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .pillar:hover { transform: translateY(-3px); box-shadow: 0 22px 46px rgba(20,83,45,.13); border-color: rgba(20,83,45,.3); }
+    .pillar-k { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .pillar h3 { font-family: var(--serif); font-size: clamp(23px, 2.5vw, 31px); margin: 12px 0 9px; letter-spacing: -.015em; color: var(--ink); }
+    .pillar p { margin: 0 0 16px; font-size: 14px; color: #3d5544; }
+    .pillar-go { font-size: 13px; font-weight: 700; color: var(--green-mid); }
+    .pillar-soon { margin-top: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border: 1px dashed rgba(20,83,45,.24); border-radius: 18px; padding: 14px 18px; font-size: 12.5px; line-height: 1.5; color: var(--muted); background: rgba(255,255,255,.55); }
+    .pillar-soon b { color: var(--green); }
+
+    /* ---------- panda zoos ---------- */
+    .zoo-note { margin: 16px 0 0; font-size: 12.5px; color: var(--muted); }
+    .zoo-note b { color: var(--green); font-weight: 700; }
+    .zoo-group { margin-top: 34px; }
+    .zoo-group-title { display: flex; align-items: baseline; gap: 12px; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid rgba(23,48,31,.22); }
+    .zoo-group-title span { color: var(--muted); letter-spacing: .04em; text-transform: none; font-weight: 500; }
+    .zoo-row { display: grid; grid-template-columns: 1.3fr 1.45fr 1.15fr .5fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+    .zoo-row.head { padding: 8px 0; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #93a396; }
+    .zoo-name b { display: block; font-family: var(--serif); font-size: 17.5px; line-height: 1.3; letter-spacing: -.01em; font-weight: 700; }
+    .zoo-name span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .zoo-addr { font-size: 12.5px; color: #5d7364; line-height: 1.55; }
+    .zoo-famous { font-size: 13px; color: #3d5544; line-height: 1.55; }
+    .zoo-famous i { font-style: normal; color: var(--green-mid); }
+    .zoo-famous em { font-style: normal; font-size: 11.5px; color: #93a396; }
+    .zoo-count { text-align: right; font-family: var(--serif); font-size: 21px; line-height: 1.1; letter-spacing: -.02em; }
+    .zoo-count small { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #9fb0a3; margin-top: 2px; }
+    .zoo-foot { margin: 14px 0 0; font-size: 11.5px; color: #9aa89b; }
+    .zoo-foot a { color: inherit; text-decoration: underline; }
+
+    /* ---------- travel partners ---------- */
+    .travel { margin-top: 46px; border: 1px dashed rgba(20,83,45,.28); border-radius: 26px; padding: 26px 30px; background: rgba(255,255,255,.62); display: flex; flex-wrap: wrap; align-items: center; gap: 22px 30px; }
+    .travel-copy h3 { font-family: var(--serif); font-size: 21px; margin: 0 0 4px; letter-spacing: -.01em; }
+    .travel-copy p { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 26em; }
+    .travel-list { display: flex; flex-wrap: wrap; gap: 16px; margin-left: auto; }
+    .travel-item { width: 86px; display: grid; justify-items: center; gap: 8px; text-decoration: none; color: var(--muted); }
+    .travel-logo { width: 62px; height: 62px; border-radius: 50%; border: 1px dashed rgba(20,83,45,.38); background: #fff; display: grid; place-items: center; font-size: 20px; color: #a7bbac; transition: border-color .16s ease, color .16s ease, box-shadow .16s ease; }
+    .travel-item:hover .travel-logo { border-style: solid; border-color: var(--green-mid); color: var(--green); box-shadow: 0 10px 22px rgba(20,83,45,.14); }
+    .travel-item span { font-size: 10.5px; letter-spacing: .04em; text-align: center; line-height: 1.3; }
+    .travel-item em { font-style: normal; display: block; font-size: 9.5px; color: #b3c1b6; }
+    @media (max-width: 940px) {
+      .zoo-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
+      .pillars { padding-top: 46px; }
+      .pillars-in { grid-template-columns: 1fr; }
+      .pillar { padding: 24px 24px 22px; }
+      .zoo-row.head { display: none; }
+      .zoo-count { text-align: left; font-size: 18px; }
+      .zoo-count small { display: inline; margin-left: 6px; }
+      .travel { padding: 22px; }
+      .travel-list { margin-left: 0; }
+    }
+
+    @media (max-width: 940px) {
+      .hero { grid-template-columns: 1fr; gap: 34px; padding-top: 44px; }
+      .hero-figure { order: -1; }
+      .hero-seal { left: 12px; bottom: 12px; }
+      .peaces { grid-template-columns: 1fr; }
+      .peace { border-right: 0; border-bottom: 1px solid var(--rule); padding: 22px 0; }
+      .peace + .peace { padding-left: 0; }
+      .peace:last-child { border-bottom: 0; }
+      .games { grid-template-columns: 1fr; }
+      .amb-grid { grid-template-columns: 1fr; gap: 28px; }
+      .coin-band { grid-template-columns: 1fr; padding: 32px 26px; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .section-head p { text-align: left; }
+      nav { display: none; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 32px); }
+      .brand span { display: none; }
+      .brand { font-size: 17px; }
+      .topbar .btn { padding: 8px 14px; font-size: 12.5px; }
+      .hero-seal { position: static; margin: 10px 0 0; width: fit-content; }
+      .amb li { display: block; }
+      .amb li b { display: block; margin-bottom: 2px; }
+      h1 { font-size: 40px; }
+      .game-live { grid-template-columns: 1fr; }
+      .game-live img { width: 100%; height: 200px; }
+      .coin-stats { grid-template-columns: 1fr; gap: 10px; }
+      .coin-stat { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255,255,255,.2); padding-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== Top bar ===== -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./">
+      <img src="./assets/panda.webp" alt="Peace Panda" />
+      <b>PeacePandaCoin</b><span>Peace · Coin</span>
+    </a>
+    <nav>
+      <a href="#games">Games</a>
+      <a href="#zoos">Panda Zoos</a>
+      <a href="#peaces">Three Peaces</a>
+      <a href="#coin">PPC</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="./match3/">Play Match-3</a>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Hero ===== -->
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="kicker">Panda games · Panda zoo guide · Since 2026</div>
+        <h1>Peace brings <em>more coins.</em></h1>
+        <p class="lede">Two things, one panda: a family of calm games about the three kinds of peace, and a plain-English guide to every zoo on Earth that keeps a real giant panda. Love and peace are the only currencies that grow when you spend them.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./match3/">Play Match-3 · Free</a>
+          <a class="btn btn-ghost" href="#zoos">Explore the panda zoos</a>
+        </div>
+        <p class="hero-note">No download, no purchase, no wallet. Panda merch comes later — nothing to buy today.</p>
+      </div>
+      <figure class="hero-figure">
+        <img src="./assets/peace-ambassador.webp" alt="Peace Panda holding a white dove and an olive branch, with the Earth and symbols of the three peaces" />
+        <figcaption class="hero-seal">
+          <span>🕊️</span>
+          <span><b>Ambassador since 2026</b><i>Peace pays. So does patience.</i></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- ===== Statement strip ===== -->
+  <div class="statement">
+    <div class="wrap">
+      <p>Every coin here is minted from a peaceful choice. <span>Match quietly, welcome your rivals, let the bamboo grow back</span> — and the coins follow.</p>
+      <small>PeacePandaCoin · PPC</small>
+    </div>
+  </div>
+
+  <!-- ===== Two pillars ===== -->
+  <section class="pillars">
+    <div class="wrap">
+      <div class="pillars-in">
+        <a class="pillar" href="#games">
+          <span class="pillar-k">01 · Play</span>
+          <h3>Panda games</h3>
+          <p>Calm, free, browser-only games built on the three peaces. One is live: a 30-level match-3 tour of six real panda homes.</p>
+          <span class="pillar-go">Enter the panda valley →</span>
+        </a>
+        <a class="pillar" href="#zoos">
+          <span class="pillar-k">02 · Visit</span>
+          <h3>Panda zoo guide</h3>
+          <p>Every major zoo and base that keeps giant pandas — 25 sites, 22 countries, the famous pandas at each, and the street address to plan a trip.</p>
+          <span class="pillar-go">Open the guide →</span>
+        </a>
+      </div>
+      <div class="pillar-soon">
+        <span class="tag tag-soon">Later</span>
+        <span><b>Panda merch</b> — plush, prints, stickers. Nothing is for sale yet; the games and the zoo guide come first.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Three peaces ===== -->
+  <section class="block" id="peaces">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Three kinds of peace</h2>
+        <p>One idea, three directions. Every game we build sits in exactly one of them.</p>
+      </div>
+      <div class="peaces">
+        <article class="peace">
+          <div class="peace-no">01</div>
+          <h3>Peace with yourself<span>Inner peace</span></h3>
+          <p>A panda eats slowly, breathes slowly, and still wins the day. Our calm games ask for patience, not reflexes — no timers screaming at you, no streak you must protect.</p>
+          <div class="pays">Earns coins for: daily check-in, steady play, quiet replays.</div>
+        </article>
+        <article class="peace">
+          <div class="peace-no">02</div>
+          <h3>Peace with others<span>Social peace</span></h3>
+          <p>Six real pandas from six real homes, in one world tour. Curiosity about someone else's corner of the planet is the cheapest form of diplomacy there is.</p>
+          <div class="pays">Earns coins for: stamps, stories, and kindness streaks.</div>
+        </article>
+        <article class="peace">
+          <div class="peace-no">03</div>
+          <h3>Peace with nature<span>Living peace</span></h3>
+          <p>Bamboo, ice, vines, rocks. The board is a small habitat: clear it without stripping it, and it grows back. Conservation is a game mechanic here, not a slogan.</p>
+          <div class="pays">Earns coins for: restoring the board, saving bamboo, raising habitats.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Games ===== -->
+  <section class="block" id="games">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Games in the panda valley</h2>
+        <p>One live today, three in the workshop. Each one belongs to one of the three peaces.</p>
+      </div>
+
+      <div class="games">
+        <a class="game-live" href="./match3/">
+          <img src="./assets/panda.webp" alt="PeacePandaCoin match-3 game" />
+          <div>
+            <span class="tag tag-live">Live · Peace with yourself</span>
+            <h3>PeacePandaCoin Match-3</h3>
+            <p>30 levels, six real panda homes, daily gifts, nine badges. Match bamboo, melt ice, forgive the board, collect PPC.</p>
+            <span class="go">Play now →</span>
+          </div>
+        </a>
+
+        <div class="game-list">
+          <article class="game-soon">
+            <span class="tag tag-soon">In the workshop · Peace with nature</span>
+            <h4>Bamboo Garden</h4>
+            <p>Grow a habitat back from bare soil. Every level you finish plants something real.</p>
+          </article>
+          <article class="game-soon">
+            <span class="tag tag-soon">In the workshop · Peace with others</span>
+            <h4>Panda Postcards</h4>
+            <p>Read a short letter from a panda in another country, then answer it.</p>
+          </article>
+          <article class="game-soon">
+            <span class="tag tag-soon">In the workshop · Peace with yourself</span>
+            <h4>Slow Stacks</h4>
+            <p>A stacking puzzle with no clock and no fail state. Just balance.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- ===== Ad slot ===== -->
+      <div class="ad-wrap">
+        <div class="display-ad" id="homeAd" data-slot="1338418855">
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6287873141294419" data-ad-slot="1338418855" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Coin ===== -->
+  <section class="block" id="coin">
+    <div class="wrap">
+      <div class="coin-band">
+        <div>
+          <h2>What is PPC?</h2>
+          <p>PPC is PeacePandaCoin — one coin, one panda, one planet. It is not money and cannot be bought, sold, or cashed out. It only tracks how much peace you have practised, and it unlocks items inside the games.</p>
+        </div>
+        <div class="coin-stats">
+          <div class="coin-stat"><b>1</b><span>coin per peace</span></div>
+          <div class="coin-stat"><b>3</b><span>kinds of peace</span></div>
+          <div class="coin-stat"><b>0</b><span>paywalls, ever</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Ambassador ===== -->
+  <section class="amb">
+    <div class="wrap amb-grid">
+      <figure class="amb-figure">
+        <img src="./assets/peace-ambassador.webp" alt="Peace Panda with the Earth, a dove and three symbols of peace" />
+      </figure>
+      <div class="amb-copy">
+        <h2>Peace Panda, ambassador</h2>
+        <p>Pandas are the least threatening animal on the internet, which makes them the easiest way to talk about something difficult. Peace Panda carries three symbols: a heart for the peace you keep inside, a dove for the peace you keep with others, and a leaf for the peace you keep with the world that feeds you.</p>
+        <p>That is why our world tour visits real panda homes — Chengdu, Beijing, Qinling, Wolong, Guangzhou, Bifengxia — and names the real pandas who live there. Curiosity is the first step of care.</p>
+        <ul>
+          <li><b>Culture first.</b> Real pandas, real places, real years — explained in plain English.</li>
+          <li><b>No violence.</b> Nothing in our games is destroyed; obstacles are cleared, not killed.</li>
+          <li><b>Free forever.</b> Ads keep the lights on; coins never cost money.</li>
+        </ul>
+        <div class="hero-actions" style="margin-top: 26px;">
+          <a class="btn btn-primary" href="./match3/">Visit the panda world</a>
+          <a class="btn btn-ghost" href="./contact.html">Say hello</a>
+        </div>
+      </div>
+    </div>
+  <!-- ===== Panda zoos ===== -->
+  <section class="block" id="zoos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where the pandas actually live</h2>
+        <p>A world peace tour needs a map. These are the panda homes our chapters visit — plus every major zoo outside China that keeps giant pandas today.</p>
+      </div>
+
+      <p class="zoo-note"><b>22 countries and regions · 128 facilities · about 44 pandas living outside China.</b> Numbers are living animals at each site, not visitors, and not a promise that a specific panda is on display the week you go.</p>
+
+      <div class="zoo-group">
+        <div class="zoo-group-title">In China · the six homes of our story <span>6 sites</span></div>
+        <div class="zoo-row head"><div>Panda home</div><div>Where</div><div>Pandas you may know</div><div>Pandas</div></div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Chengdu Research Base of Giant Panda Breeding</b><span>成都大熊猫繁育研究基地 · Sichuan</span></div>
+          <div class="zoo-addr">No. 1375 Panda Avenue, Chenghua District, Chengdu, Sichuan</div>
+          <div class="zoo-famous"><i>Hua Hua</i> 和花 · <i>He Ye</i> 和叶</div>
+          <div class="zoo-count">200+<small>pandas</small></div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Beijing Zoo</b><span>北京动物园 · Beijing</span></div>
+          <div class="zoo-addr">No. 137 Xizhimenwai Street, Xicheng District, Beijing</div>
+          <div class="zoo-famous"><i>Meng Lan</i> 萌兰 · <i>Ya Ya</i> 丫丫</div>
+          <div class="zoo-count">~10<small>pandas</small></div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Wolong Shenshuping Base</b><span>卧龙神树坪基地 · Sichuan</span></div>
+          <div class="zoo-addr">Gengda Town, Wenchuan County, Aba Prefecture, Sichuan</div>
+          <div class="zoo-famous"><i>Fu Bao</i> 福宝 · <i>Xiao Qi Ji</i> 小奇迹</div>
+          <div class="zoo-count">27<small>pandas</small></div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Bifengxia Base, Ya'an</b><span>雅安碧峰峡基地 · Sichuan</span></div>
+          <div class="zoo-addr">Bifengxia Town, Yucheng District, Ya'an, Sichuan</div>
+          <div class="zoo-famous"><i>Xiang Xiang</i> 香香</div>
+          <div class="zoo-count">20+<small>pandas</small></div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Chimelong Safari Park</b><span>长隆野生动物世界 · Guangdong</span></div>
+          <div class="zoo-addr">Yingbin Road, Dashi Street, Panyu District, Guangzhou, Guangdong</div>
+          <div class="zoo-famous"><i>Meng Shuai, Meng Ku, Meng Shuai Ku</i> 萌帅酷 triplets</div>
+          <div class="zoo-count">12<small>pandas</small></div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Qinling Four Treasures Science Park</b><span>秦岭四宝科学公园 · Shaanxi</span></div>
+          <div class="zoo-addr">Louguan Town, Zhouzhi County, Xi'an, Shaanxi</div>
+          <div class="zoo-famous"><i>Qi Zai</i> 七仔 · the only brown panda in captivity</div>
+          <div class="zoo-count">10<small>pandas</small></div>
+        </div>
+      </div>
+
+      <div class="zoo-group">
+        <div class="zoo-group-title">Outside China · ambassadors on loan <span>19 sites · 45 pandas</span></div>
+        <div class="zoo-row head"><div>Zoo</div><div>Where</div><div>Pandas you may know</div><div>Pandas</div></div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Smithsonian's National Zoo</b><span>United States</span></div>
+          <div class="zoo-addr">3001 Connecticut Ave NW, Washington, DC 20008</div>
+          <div class="zoo-famous"><i>Bao Li</i> 宝力 · <i>Qing Bao</i> 青宝</div>
+          <div class="zoo-count">2</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>San Diego Zoo</b><span>United States</span></div>
+          <div class="zoo-addr">2920 Zoo Drive, San Diego, CA 92101</div>
+          <div class="zoo-famous"><i>Yun Chuan</i> 云川 · <i>Xin Bao</i> 鑫宝</div>
+          <div class="zoo-count">2</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Zoo Atlanta</b><span>United States</span></div>
+          <div class="zoo-addr">800 Cherokee Ave SE, Atlanta, GA 30315</div>
+          <div class="zoo-famous"><i>Ping Ping</i> 平平 · <i>Fu Shuang</i> 福双 <em>(arrived Sept 2026)</em></div>
+          <div class="zoo-count">2</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Zoo Berlin</b><span>德国柏林动物园 · Germany</span></div>
+          <div class="zoo-addr">Hardenbergplatz 8, 10787 Berlin</div>
+          <div class="zoo-famous"><i>Jiao Qing</i> 娇庆 · <i>Meng Meng</i> 梦梦</div>
+          <div class="zoo-count">4</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Schönbrunn Zoo</b><span>奥地利美泉宫动物园 · Austria</span></div>
+          <div class="zoo-addr">Maxingstraße 13b, 1130 Vienna</div>
+          <div class="zoo-famous"><i>Lan Yun</i> 兰韵 · <i>He Feng</i> 和风</div>
+          <div class="zoo-count">2</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Madrid Zoo</b><span>西班牙马德里动物园 · Spain</span></div>
+          <div class="zoo-addr">Casa de Campo s/n, 28011 Madrid</div>
+          <div class="zoo-famous"><i>Jin Xi</i> 金喜 · <i>Zhu Yu</i> 茱萸</div>
+          <div class="zoo-count">2</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Ouwehands Dierenpark</b><span>荷兰欧维汉兹动物园 · Netherlands</span></div>
+          <div class="zoo-addr">Grebbeweg 111, 3911 AV Rhenen</div>
+          <div class="zoo-famous"><i>Xing Ya</i> 星雅 · <i>Wu Wen</i> 武雯</div>
+          <div class="zoo-count">2</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Pairi Daiza</b><span>比利时天堂动物园 · Belgium</span></div>
+          <div class="zoo-addr">Domaine de Cambron, 7940 Brugelette</div>
+          <div class="zoo-famous"><i>Ran Ran</i> 冉冉 <em>(arrived Nov 2026)</em></div>
+          <div class="zoo-count">2</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Copenhagen Zoo</b><span>丹麦哥本哈根动物园 · Denmark</span></div>
+          <div class="zoo-addr">Roskildevej 32, 2000 Frederiksberg</div>
+          <div class="zoo-famous"><i>Mao Sun</i> 毛笋 · <i>Xing Er</i> 星二</div>
+          <div class="zoo-count">2</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Moscow Zoo</b><span>俄罗斯莫斯科动物园 · Russia</span></div>
+          <div class="zoo-addr">Bolshaya Gruzinskaya Ulitsa 1, Moscow</div>
+          <div class="zoo-famous"><i>Ru Yi</i> 如意 · <i>Ding Ding</i> 丁丁 · <i>Katyusha</i> 喀秋莎</div>
+          <div class="zoo-count">3</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Al Khor Panda House</b><span>卡塔尔豪尔熊猫馆 · Qatar</span></div>
+          <div class="zoo-addr">Al Khor Family Park, Al Khor</div>
+          <div class="zoo-famous"><i>Jing Jing</i> 京京 · <i>Si Hai</i> 四海</div>
+          <div class="zoo-count">2</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Everland</b><span>韩国爱宝乐园 · South Korea</span></div>
+          <div class="zoo-addr">199 Everland-ro, Pogok-eup, Cheoin-gu, Yongin-si, Gyeonggi-do</div>
+          <div class="zoo-famous"><i>Le Bao</i> 乐宝 · <i>Ai Bao</i> 爱宝 <em>(twins returned Dec 2026)</em></div>
+          <div class="zoo-count">3</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>River Wonders, Mandai</b><span>新加坡万态野生动物世界 · Singapore</span></div>
+          <div class="zoo-addr">80 Mandai Lake Road, Singapore 729826</div>
+          <div class="zoo-famous"><i>Kai Kai</i> 凯凯 · <i>Jia Jia</i> 嘉嘉</div>
+          <div class="zoo-count">2</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Zoo Negara Malaysia</b><span>马来西亚国家动物园 · Malaysia</span></div>
+          <div class="zoo-addr">Jalan Ulu Kelang, 68000 Ampang, Selangor</div>
+          <div class="zoo-famous"><i>Chen Xing</i> 辰星 · <i>Xiao Yue</i> 晓月</div>
+          <div class="zoo-count">2</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Taman Safari Indonesia</b><span>印度尼西亚野生动物园 · Indonesia</span></div>
+          <div class="zoo-addr">Jl. Raya Cibeureum, Cisarua, Bogor, West Java</div>
+          <div class="zoo-famous"><i>Cai Tao</i> 彩陶 · <i>Hu Chun</i> 湖春</div>
+          <div class="zoo-count">3</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Adelaide Zoo</b><span>澳大利亚阿德莱德动物园 · Australia</span></div>
+          <div class="zoo-addr">Frome Road, Adelaide SA 5000</div>
+          <div class="zoo-famous">New pair since December 2024</div>
+          <div class="zoo-count">2</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Chapultepec Zoo</b><span>墨西哥城查普尔特佩克动物园 · Mexico</span></div>
+          <div class="zoo-addr">Calz. Chivatito s/n, Bosque de Chapultepec, Mexico City</div>
+          <div class="zoo-famous"><i>Xin Xin</i> 欣欣 · oldest panda outside China</div>
+          <div class="zoo-count">1</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Taipei Zoo</b><span>中国台湾台北市立动物园</span></div>
+          <div class="zoo-addr">No. 30, Section 2, Xinguang Road, Wenshan District, Taipei</div>
+          <div class="zoo-famous"><i>Yuan Yuan</i> 圆圆 · <i>Yuan Zai</i> 圆仔 · <i>Yuan Bao</i> 圆宝</div>
+          <div class="zoo-count">3</div>
+        </div>
+
+        <div class="zoo-row">
+          <div class="zoo-name"><b>Ocean Park Hong Kong</b><span>中国香港海洋公园</span></div>
+          <div class="zoo-addr">180 Wong Chuk Hang Road, Aberdeen, Hong Kong</div>
+          <div class="zoo-famous"><i>Ying Ying</i> 盈盈 · <i>Le Le</i> 乐乐 · twin cubs born 2024</div>
+          <div class="zoo-count">4</div>
+        </div>
+      </div>
+
+      <p class="zoo-foot">Japan has kept no giant pandas since Xiao Xiao and Lei Lei flew home in January 2026, and France's Beauval sent its twins back in December 2026. Sources: PandaStudbook registry update 27 Dec 2026; PandaCommon country census 2026; year-end panda reports, December 2026.</p>
+
+      <!-- ===== Travel partners (CPS slots) ===== -->
+      <div class="travel">
+        <div class="travel-copy">
+          <h3>Plan the trip</h3>
+          <p>Partner travel desks for the zoos above. Slots are reserved — links go live one by one.</p>
+        </div>
+        <div class="travel-list">
+          <a class="travel-item" href="#" data-cps="flights" rel="sponsored nofollow noopener" aria-label="Flights partner">
+            <span class="travel-logo">✈</span>
+            <span>Flights<em>slot 01</em></span>
+          </a>
+          <a class="travel-item" href="#" data-cps="hotels" rel="sponsored nofollow noopener" aria-label="Hotels partner">
+            <span class="travel-logo">🏨</span>
+            <span>Hotels<em>slot 02</em></span>
+          </a>
+          <a class="travel-item" href="#" data-cps="tours" rel="sponsored nofollow noopener" aria-label="Panda tours partner">
+            <span class="travel-logo">🐾</span>
+            <span>Panda tours<em>slot 03</em></span>
+          </a>
+          <a class="travel-item" href="#" data-cps="trains" rel="sponsored nofollow noopener" aria-label="Trains partner">
+            <span class="travel-logo">🚄</span>
+            <span>Trains<em>slot 04</em></span>
+          </a>
+          <a class="travel-item" href="#" data-cps="esim" rel="sponsored nofollow noopener" aria-label="eSIM partner">
+            <span class="travel-logo">📶</span>
+            <span>eSIM<em>slot 05</em></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <a href="./match3/">Match-3</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./contact.html">Contact Us</a>
+      <span class="spacer"></span>
+      <span>© 2027 PeacePandaCoin</span>
+    </div>
+    <p class="foot-note">PeacePandaCoin is an independent free web game project. PPC has no monetary value and cannot be exchanged for cash.</p>
+  </div>
+</footer>
+
+<script>
+  // AdSense
+  (function () {
+    var box = document.getElementById('homeAd');
+    if (box && box.parentElement) box.parentElement.style.marginTop = '42px';
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    if (!box) return;
+    setTimeout(function () {
+      var frame = box.querySelector('iframe');
+      var ins = box.querySelector('ins');
+      var status = ins && ins.getAttribute('data-ad-status');
+      if (!frame || status === 'unfilled') box.classList.add('ad-failed');
+    }, 4000);
+  })();
+
+
+</script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6287873141294419" crossorigin="anonymous"></script>
+</body>
 </html>
