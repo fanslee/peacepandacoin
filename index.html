@@ -126,6 +126,20 @@
     .game-soon { border: 1px dashed rgba(20,83,45,.22); border-radius: 22px; padding: 18px 20px; background: rgba(255,255,255,.55); }
     .game-soon h4 { font-family: var(--serif); font-size: 19px; margin: 8px 0 4px; letter-spacing: -.01em; }
     .game-soon p { margin: 0; font-size: 13px; color: var(--muted); }
+    .live-stack { display: grid; gap: 18px; align-content: start; }
+    .game-live.is-compact { grid-template-columns: 132px 1fr; gap: 18px; padding: 18px 20px; }
+    .game-live.is-compact h3 { font-size: 21px; margin: 8px 0 4px; }
+    .game-live.is-compact p { font-size: 13px; margin-bottom: 10px; }
+    .game-live.is-compact img, .core-thumb { width: 132px; height: 132px; border-radius: 16px; }
+    .core-thumb {
+      display: grid; place-content: center; gap: 7px;
+      background: radial-gradient(circle at 32% 26%, #16233c, #07090d 72%);
+      border: 1px solid #1e2a42; box-shadow: inset 0 0 46px rgba(0,229,255,.12);
+    }
+    .core-thumb i { display: block; width: 48px; height: 4px; border-radius: 2px; }
+    .core-thumb i:nth-child(1) { background: #00e5ff; }
+    .core-thumb i:nth-child(2) { background: #ff2d95; }
+    .core-thumb i:nth-child(3) { background: #7a5cff; }
 
     /* ---------- coin ---------- */
     .coin-band { margin-top: 82px; background: linear-gradient(135deg, #123f26, #1f7a4d 68%, #2f9a63); border-radius: 28px; color: #fff; padding: 46px 46px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; box-shadow: 0 30px 60px rgba(20,83,45,.26); }
@@ -270,7 +284,7 @@
       <div>
         <div class="kicker">Panda games · Panda zoo guide · Since 2026</div>
         <h1>Peace brings <em>more coins.</em></h1>
-        <p class="lede">Two things, one panda: a family of calm games about the three kinds of peace, and a plain-English guide to every zoo on Earth that keeps a real giant panda. Love and peace are the only currencies that grow when you spend them.</p>
+        <p class="lede">Two things, one panda: a family of panda games about the three kinds of peace, and a plain-English guide to every zoo on Earth that keeps a real giant panda. Love and peace are the only currencies that grow when you spend them.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="./match3/">Play Match-3 · Free</a>
           <a class="btn btn-ghost" href="#zoos">Explore the panda zoos</a>
@@ -354,19 +368,31 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Games in the panda valley</h2>
-        <p>One live today, three in the workshop. Each one belongs to one of the three peaces.</p>
+        <p>Two live today, three in the workshop. Each one belongs to one of the three peaces.</p>
       </div>
 
       <div class="games">
-        <a class="game-live" href="./match3/">
-          <img src="./assets/panda.webp" alt="PeacePandaCoin match-3 game" />
-          <div>
-            <span class="tag tag-live">Live · Peace with yourself</span>
-            <h3>PeacePandaCoin Match-3</h3>
-            <p>30 levels, six real panda homes, daily gifts, nine badges. Match bamboo, melt ice, forgive the board, collect PPC.</p>
-            <span class="go">Play now →</span>
-          </div>
-        </a>
+        <div class="live-stack">
+          <a class="game-live" href="./match3/">
+            <img src="./assets/panda.webp" alt="PeacePandaCoin match-3 game" />
+            <div>
+              <span class="tag tag-live">Live · Peace with yourself</span>
+              <h3>Panda Match-3</h3>
+              <p>30 levels, six real panda homes, daily gifts, nine badges. Match bamboo, melt ice, forgive the board, collect PPC.</p>
+              <span class="go">Play now →</span>
+            </div>
+          </a>
+
+          <a class="game-live is-compact" href="./core/">
+            <span class="core-thumb" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div>
+              <span class="tag tag-live">Live · Peace with others</span>
+              <h3>Peace Core: Black Rain</h3>
+              <p>Top-down action roguelite. Six neon arenas, four difficulties, solo or two-player co-op, with PPC banked on the Coin Board.</p>
+              <span class="go">Deploy now →</span>
+            </div>
+          </a>
+        </div>
 
         <div class="game-list">
           <article class="game-soon">
@@ -425,7 +451,7 @@
         <p>That is why our world tour visits real panda homes — Chengdu, Beijing, Qinling, Wolong, Guangzhou, Bifengxia — and names the real pandas who live there. Curiosity is the first step of care.</p>
         <ul>
           <li><b>Culture first.</b> Real pandas, real places, real years — explained in plain English.</li>
-          <li><b>No violence.</b> Nothing in our games is destroyed; obstacles are cleared, not killed.</li>
+          <li><b>Puzzle first.</b> Our puzzle games destroy nothing — obstacles are cleared, not killed. Black Rain is the single action title, and its enemies are the fictional Gloom Swarm, never animals.</li>
           <li><b>Free forever.</b> Ads keep the lights on; coins never cost money.</li>
         </ul>
         <div class="hero-actions" style="margin-top: 26px;">
@@ -449,44 +475,44 @@
         <div class="zoo-row head"><div>Panda home</div><div>Where</div><div>Pandas you may know</div><div>Pandas</div></div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Chengdu Research Base of Giant Panda Breeding</b><span>成都大熊猫繁育研究基地 · Sichuan</span></div>
+          <div class="zoo-name"><b>Chengdu Research Base of Giant Panda Breeding</b><span>Sichuan</span></div>
           <div class="zoo-addr">No. 1375 Panda Avenue, Chenghua District, Chengdu, Sichuan</div>
-          <div class="zoo-famous"><i>Hua Hua</i> 和花 · <i>He Ye</i> 和叶</div>
+          <div class="zoo-famous"><i>Hua Hua</i> · <i>He Ye</i> </div>
           <div class="zoo-count">200+<small>pandas</small></div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Beijing Zoo</b><span>北京动物园 · Beijing</span></div>
+          <div class="zoo-name"><b>Beijing Zoo</b><span>Beijing</span></div>
           <div class="zoo-addr">No. 137 Xizhimenwai Street, Xicheng District, Beijing</div>
-          <div class="zoo-famous"><i>Meng Lan</i> 萌兰 · <i>Ya Ya</i> 丫丫</div>
+          <div class="zoo-famous"><i>Meng Lan</i> · <i>Ya Ya</i> </div>
           <div class="zoo-count">~10<small>pandas</small></div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Wolong Shenshuping Base</b><span>卧龙神树坪基地 · Sichuan</span></div>
+          <div class="zoo-name"><b>Wolong Shenshuping Base</b><span>Sichuan</span></div>
           <div class="zoo-addr">Gengda Town, Wenchuan County, Aba Prefecture, Sichuan</div>
-          <div class="zoo-famous"><i>Fu Bao</i> 福宝 · <i>Xiao Qi Ji</i> 小奇迹</div>
+          <div class="zoo-famous"><i>Fu Bao</i> · <i>Xiao Qi Ji</i> </div>
           <div class="zoo-count">27<small>pandas</small></div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Bifengxia Base, Ya'an</b><span>雅安碧峰峡基地 · Sichuan</span></div>
+          <div class="zoo-name"><b>Bifengxia Base, Ya'an</b><span>Sichuan</span></div>
           <div class="zoo-addr">Bifengxia Town, Yucheng District, Ya'an, Sichuan</div>
-          <div class="zoo-famous"><i>Xiang Xiang</i> 香香</div>
+          <div class="zoo-famous"><i>Xiang Xiang</i> </div>
           <div class="zoo-count">20+<small>pandas</small></div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Chimelong Safari Park</b><span>长隆野生动物世界 · Guangdong</span></div>
+          <div class="zoo-name"><b>Chimelong Safari Park</b><span>Guangdong</span></div>
           <div class="zoo-addr">Yingbin Road, Dashi Street, Panyu District, Guangzhou, Guangdong</div>
-          <div class="zoo-famous"><i>Meng Shuai, Meng Ku, Meng Shuai Ku</i> 萌帅酷 triplets</div>
+          <div class="zoo-famous"><i>Meng Shuai, Meng Ku, Meng Shuai Ku</i> triplets</div>
           <div class="zoo-count">12<small>pandas</small></div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Qinling Four Treasures Science Park</b><span>秦岭四宝科学公园 · Shaanxi</span></div>
+          <div class="zoo-name"><b>Qinling Four Treasures Science Park</b><span>Shaanxi</span></div>
           <div class="zoo-addr">Louguan Town, Zhouzhi County, Xi'an, Shaanxi</div>
-          <div class="zoo-famous"><i>Qi Zai</i> 七仔 · the only brown panda in captivity</div>
+          <div class="zoo-famous"><i>Qi Zai</i> · the only brown panda in captivity</div>
           <div class="zoo-count">10<small>pandas</small></div>
         </div>
       </div>
@@ -498,133 +524,133 @@
         <div class="zoo-row">
           <div class="zoo-name"><b>Smithsonian's National Zoo</b><span>United States</span></div>
           <div class="zoo-addr">3001 Connecticut Ave NW, Washington, DC 20008</div>
-          <div class="zoo-famous"><i>Bao Li</i> 宝力 · <i>Qing Bao</i> 青宝</div>
+          <div class="zoo-famous"><i>Bao Li</i> · <i>Qing Bao</i> </div>
           <div class="zoo-count">2</div>
         </div>
 
         <div class="zoo-row">
           <div class="zoo-name"><b>San Diego Zoo</b><span>United States</span></div>
           <div class="zoo-addr">2920 Zoo Drive, San Diego, CA 92101</div>
-          <div class="zoo-famous"><i>Yun Chuan</i> 云川 · <i>Xin Bao</i> 鑫宝</div>
+          <div class="zoo-famous"><i>Yun Chuan</i> · <i>Xin Bao</i> </div>
           <div class="zoo-count">2</div>
         </div>
 
         <div class="zoo-row">
           <div class="zoo-name"><b>Zoo Atlanta</b><span>United States</span></div>
           <div class="zoo-addr">800 Cherokee Ave SE, Atlanta, GA 30315</div>
-          <div class="zoo-famous"><i>Ping Ping</i> 平平 · <i>Fu Shuang</i> 福双 <em>(arrived Sept 2026)</em></div>
+          <div class="zoo-famous"><i>Ping Ping</i> · <i>Fu Shuang</i> <em>(arrived Sept 2026)</em></div>
           <div class="zoo-count">2</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Zoo Berlin</b><span>德国柏林动物园 · Germany</span></div>
+          <div class="zoo-name"><b>Zoo Berlin</b><span>Germany</span></div>
           <div class="zoo-addr">Hardenbergplatz 8, 10787 Berlin</div>
-          <div class="zoo-famous"><i>Jiao Qing</i> 娇庆 · <i>Meng Meng</i> 梦梦</div>
+          <div class="zoo-famous"><i>Jiao Qing</i> · <i>Meng Meng</i> </div>
           <div class="zoo-count">4</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Schönbrunn Zoo</b><span>奥地利美泉宫动物园 · Austria</span></div>
+          <div class="zoo-name"><b>Schönbrunn Zoo</b><span>Austria</span></div>
           <div class="zoo-addr">Maxingstraße 13b, 1130 Vienna</div>
-          <div class="zoo-famous"><i>Lan Yun</i> 兰韵 · <i>He Feng</i> 和风</div>
+          <div class="zoo-famous"><i>Lan Yun</i> · <i>He Feng</i> </div>
           <div class="zoo-count">2</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Madrid Zoo</b><span>西班牙马德里动物园 · Spain</span></div>
+          <div class="zoo-name"><b>Madrid Zoo</b><span>Spain</span></div>
           <div class="zoo-addr">Casa de Campo s/n, 28011 Madrid</div>
-          <div class="zoo-famous"><i>Jin Xi</i> 金喜 · <i>Zhu Yu</i> 茱萸</div>
+          <div class="zoo-famous"><i>Jin Xi</i> · <i>Zhu Yu</i> </div>
           <div class="zoo-count">2</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Ouwehands Dierenpark</b><span>荷兰欧维汉兹动物园 · Netherlands</span></div>
+          <div class="zoo-name"><b>Ouwehands Dierenpark</b><span>Netherlands</span></div>
           <div class="zoo-addr">Grebbeweg 111, 3911 AV Rhenen</div>
-          <div class="zoo-famous"><i>Xing Ya</i> 星雅 · <i>Wu Wen</i> 武雯</div>
+          <div class="zoo-famous"><i>Xing Ya</i> · <i>Wu Wen</i> </div>
           <div class="zoo-count">2</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Pairi Daiza</b><span>比利时天堂动物园 · Belgium</span></div>
+          <div class="zoo-name"><b>Pairi Daiza</b><span>Belgium</span></div>
           <div class="zoo-addr">Domaine de Cambron, 7940 Brugelette</div>
-          <div class="zoo-famous"><i>Ran Ran</i> 冉冉 <em>(arrived Nov 2026)</em></div>
+          <div class="zoo-famous"><i>Ran Ran</i> <em>(arrived Nov 2026)</em></div>
           <div class="zoo-count">2</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Copenhagen Zoo</b><span>丹麦哥本哈根动物园 · Denmark</span></div>
+          <div class="zoo-name"><b>Copenhagen Zoo</b><span>Denmark</span></div>
           <div class="zoo-addr">Roskildevej 32, 2000 Frederiksberg</div>
-          <div class="zoo-famous"><i>Mao Sun</i> 毛笋 · <i>Xing Er</i> 星二</div>
+          <div class="zoo-famous"><i>Mao Sun</i> · <i>Xing Er</i> </div>
           <div class="zoo-count">2</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Moscow Zoo</b><span>俄罗斯莫斯科动物园 · Russia</span></div>
+          <div class="zoo-name"><b>Moscow Zoo</b><span>Russia</span></div>
           <div class="zoo-addr">Bolshaya Gruzinskaya Ulitsa 1, Moscow</div>
-          <div class="zoo-famous"><i>Ru Yi</i> 如意 · <i>Ding Ding</i> 丁丁 · <i>Katyusha</i> 喀秋莎</div>
+          <div class="zoo-famous"><i>Ru Yi</i> · <i>Ding Ding</i> · <i>Katyusha</i> </div>
           <div class="zoo-count">3</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Al Khor Panda House</b><span>卡塔尔豪尔熊猫馆 · Qatar</span></div>
+          <div class="zoo-name"><b>Al Khor Panda House</b><span>Qatar</span></div>
           <div class="zoo-addr">Al Khor Family Park, Al Khor</div>
-          <div class="zoo-famous"><i>Jing Jing</i> 京京 · <i>Si Hai</i> 四海</div>
+          <div class="zoo-famous"><i>Jing Jing</i> · <i>Si Hai</i> </div>
           <div class="zoo-count">2</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Everland</b><span>韩国爱宝乐园 · South Korea</span></div>
+          <div class="zoo-name"><b>Everland</b><span>South Korea</span></div>
           <div class="zoo-addr">199 Everland-ro, Pogok-eup, Cheoin-gu, Yongin-si, Gyeonggi-do</div>
-          <div class="zoo-famous"><i>Le Bao</i> 乐宝 · <i>Ai Bao</i> 爱宝 <em>(twins returned Dec 2026)</em></div>
+          <div class="zoo-famous"><i>Le Bao</i> · <i>Ai Bao</i> <em>(twins returned Dec 2026)</em></div>
           <div class="zoo-count">3</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>River Wonders, Mandai</b><span>新加坡万态野生动物世界 · Singapore</span></div>
+          <div class="zoo-name"><b>River Wonders, Mandai</b><span>Singapore</span></div>
           <div class="zoo-addr">80 Mandai Lake Road, Singapore 729826</div>
-          <div class="zoo-famous"><i>Kai Kai</i> 凯凯 · <i>Jia Jia</i> 嘉嘉</div>
+          <div class="zoo-famous"><i>Kai Kai</i> · <i>Jia Jia</i> </div>
           <div class="zoo-count">2</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Zoo Negara Malaysia</b><span>马来西亚国家动物园 · Malaysia</span></div>
+          <div class="zoo-name"><b>Zoo Negara Malaysia</b><span>Malaysia</span></div>
           <div class="zoo-addr">Jalan Ulu Kelang, 68000 Ampang, Selangor</div>
-          <div class="zoo-famous"><i>Chen Xing</i> 辰星 · <i>Xiao Yue</i> 晓月</div>
+          <div class="zoo-famous"><i>Chen Xing</i> · <i>Xiao Yue</i> </div>
           <div class="zoo-count">2</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Taman Safari Indonesia</b><span>印度尼西亚野生动物园 · Indonesia</span></div>
+          <div class="zoo-name"><b>Taman Safari Indonesia</b><span>Indonesia</span></div>
           <div class="zoo-addr">Jl. Raya Cibeureum, Cisarua, Bogor, West Java</div>
-          <div class="zoo-famous"><i>Cai Tao</i> 彩陶 · <i>Hu Chun</i> 湖春</div>
+          <div class="zoo-famous"><i>Cai Tao</i> · <i>Hu Chun</i> </div>
           <div class="zoo-count">3</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Adelaide Zoo</b><span>澳大利亚阿德莱德动物园 · Australia</span></div>
+          <div class="zoo-name"><b>Adelaide Zoo</b><span>Australia</span></div>
           <div class="zoo-addr">Frome Road, Adelaide SA 5000</div>
           <div class="zoo-famous">New pair since December 2024</div>
           <div class="zoo-count">2</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Chapultepec Zoo</b><span>墨西哥城查普尔特佩克动物园 · Mexico</span></div>
+          <div class="zoo-name"><b>Chapultepec Zoo</b><span>Mexico</span></div>
           <div class="zoo-addr">Calz. Chivatito s/n, Bosque de Chapultepec, Mexico City</div>
-          <div class="zoo-famous"><i>Xin Xin</i> 欣欣 · oldest panda outside China</div>
+          <div class="zoo-famous"><i>Xin Xin</i> · oldest panda outside China</div>
           <div class="zoo-count">1</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Taipei Zoo</b><span>中国台湾台北市立动物园</span></div>
+          <div class="zoo-name"><b>Taipei Zoo</b><span>Taipei</span></div>
           <div class="zoo-addr">No. 30, Section 2, Xinguang Road, Wenshan District, Taipei</div>
-          <div class="zoo-famous"><i>Yuan Yuan</i> 圆圆 · <i>Yuan Zai</i> 圆仔 · <i>Yuan Bao</i> 圆宝</div>
+          <div class="zoo-famous"><i>Yuan Yuan</i> · <i>Yuan Zai</i> · <i>Yuan Bao</i> </div>
           <div class="zoo-count">3</div>
         </div>
 
         <div class="zoo-row">
-          <div class="zoo-name"><b>Ocean Park Hong Kong</b><span>中国香港海洋公园</span></div>
+          <div class="zoo-name"><b>Ocean Park Hong Kong</b><span>Hong Kong</span></div>
           <div class="zoo-addr">180 Wong Chuk Hang Road, Aberdeen, Hong Kong</div>
-          <div class="zoo-famous"><i>Ying Ying</i> 盈盈 · <i>Le Le</i> 乐乐 · twin cubs born 2024</div>
+          <div class="zoo-famous"><i>Ying Ying</i> · <i>Le Le</i> · twin cubs born 2024</div>
           <div class="zoo-count">4</div>
         </div>
       </div>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#07090D">
+  <title>PEACE CORE: BLACK RAIN | Solo & Co-op Ops</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* global Coin board switch */
+    .board-src { display: flex; gap: 6px; margin: 0 0 8px; }
+    .board-src button {
+      flex: 1; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+      background: transparent; border: 1px solid var(--line); color: #8A93A6; padding: 7px 6px; cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .board-src button:hover { border-color: rgba(0,229,255,.5); color: #C6D2E2; }
+    .board-src button.sel { border-color: var(--cyan); color: var(--cyan); background: rgba(0,229,255,.07); }
+    .board-src button[disabled] { opacity: .4; cursor: not-allowed; }
+    /* footer links */
+    .lobby-foot .foot-links { display: flex; align-items: center; gap: 14px; }
+    .lobby-foot .foot-links a { color: #8A93A6; text-decoration: none; }
+    .lobby-foot .foot-links a:hover { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- ================= LOBBY ================= -->
+    <section id="lobby" class="screen active">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <span class="brand-name">PEACE CORE</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-sub">BLACK RAIN</span>
+        </div>
+        <div class="topnav"><span>SOLO &amp; 2P CO-OP OPS</span><span class="nav-code">OFFLINE BUILD · PPC</span></div>
+        <div class="coin-pill"><i class="pulse-dot"></i><span id="topBestCoin">0</span> BEST COIN</div>
+      </header>
+
+      <main class="lobby-main">
+        <div class="hero">
+          <div class="eyebrow">H5 ACTION ROGUELITE · 6 MAPS · 4 DIFFICULTIES</div>
+          <h1>SURVIVE THE<br><em>BLACK RAIN</em></h1>
+          <p class="lead">
+            The black core hit Neon Bay and the <b>Gloom Swarm</b> is hatching. Team up with a friend for local co-op or a two-phone link, clear escalating waves of AI monsters, and bank <b>Coin</b> — <b>PeacePandaCoin (PPC)</b> — on your persistent leaderboard.
+          </p>
+          <div class="hero-stats">
+            <div class="stat"><b>06</b><span>ARENAS</span></div>
+            <div class="stat"><b>04</b><span>DIFFICULTIES</span></div>
+            <div class="stat"><b>1–2</b><span>OPERATIVES</span></div>
+            <div class="stat"><b id="heroTotalCoin">0</b><span>COIN BANKED</span></div>
+          </div>
+          <div class="color-law">
+            <span class="law-title">VISUAL SYSTEM · THREE-COLOR CODE</span>
+            <span class="law-item"><i style="background:#00E5FF"></i>Cyan · Hope / P1</span>
+            <span class="law-item"><i style="background:#FF2D95"></i>Magenta · Cost / P2</span>
+            <span class="law-item"><i style="background:#7A5CFF"></i>Violet · Unknown / Monsters</span>
+          </div>
+          <div class="hero-quote">"Peace is a choice, not a surrender."</div>
+        </div>
+
+        <div class="setup">
+          <div class="tabs" id="lobbyTabs">
+            <button class="tab active" data-tab="deploy">Deploy</button>
+            <button class="tab" data-tab="board">Coin Board</button>
+            <button class="tab" data-tab="link">2P Phone Link</button>
+            <button class="tab" data-tab="controls">Controls</button>
+          </div>
+
+          <!-- DEPLOY -->
+          <div class="tab-pane active" id="tabDeploy">
+            <div class="setup-panel">
+              <div class="panel-head"><span>01 / Squad &amp; Controller</span><span>SQUAD SETUP</span></div>
+              <div class="mode-row" id="playerCountRow">
+                <button class="mode-btn sel" data-count="1"><b>1 PLAYER</b><small>Solo Ops</small></button>
+                <button class="mode-btn" data-count="2"><b>2 PLAYERS</b><small>Local Co-op</small></button>
+              </div>
+              <div class="input-row" style="margin-top:9px">
+                <input id="p1Name" type="text" maxlength="14" value="P1" placeholder="P1 callsign" autocomplete="off">
+                <input id="p2Name" type="text" maxlength="14" value="P2" placeholder="P2 callsign" autocomplete="off" style="display:none">
+              </div>
+              <div class="form-grid" style="margin-top:9px">
+                <label>Control Scheme
+                  <select id="schemeSelect">
+                    <option value="auto">Auto Detect</option>
+                    <option value="kb-gamepad">Keyboard (P1) + Gamepad (P2)</option>
+                    <option value="2-gamepads">2 Gamepads</option>
+                    <option value="2-keyboards">2 Keyboards (Same PC)</option>
+                  </select>
+                </label>
+                <label>Detected Gamepads
+                  <div id="gamepadStatus" class="pad-status">None connected</div>
+                </label>
+              </div>
+            </div>
+
+            <div class="setup-panel">
+              <div class="panel-head"><span>02 / Operatives</span><div style="display:flex;align-items:center;gap:8px"><span id="charSlotLabel">SELECT P1</span><div id="charSlotTabs" class="slot-tabs" style="display:none"><button data-slot="1" class="sel">P1</button><button data-slot="2">P2</button></div></div></div>
+              <div id="charGrid" class="char-grid"></div>
+              <div id="charDetail" class="char-detail"></div>
+            </div>
+
+            <div class="setup-panel">
+              <div class="panel-head"><span>03 / Map</span><span>06 ARENAS</span></div>
+              <div id="mapGrid" class="map-grid"></div>
+            </div>
+
+            <div class="setup-panel">
+              <div class="panel-head"><span>04 / Difficulty</span><span>COIN MULTIPLIER</span></div>
+              <div id="diffGrid" class="diff-grid"></div>
+            </div>
+
+            <button id="startBtn" class="start-btn">
+              <span class="start-main">DEPLOY TO ARENA</span>
+              <span class="start-sub">START MISSION →</span>
+            </button>
+          </div>
+
+          <!-- COIN BOARD -->
+          <div class="tab-pane" id="tabBoard">
+            <div class="setup-panel">
+              <div class="panel-head"><span>Career Profile</span><span>PEACEPANDACOIN · PPC</span></div>
+              <div class="career-grid">
+                <div class="career-stat"><b id="statBest">0</b><span>BEST RUN (COIN)</span></div>
+                <div class="career-stat"><b id="statTotal">0</b><span>TOTAL COIN</span></div>
+                <div class="career-stat"><b id="statWave">0</b><span>BEST WAVE</span></div>
+                <div class="career-stat"><b id="statRuns">0</b><span>RUNS</span></div>
+              </div>
+            </div>
+            <div class="setup-panel">
+              <div class="panel-head"><span>Local Leaderboard</span><span>TOP 30 · THIS DEVICE</span></div>
+              <div class="filter-row">
+                <select id="filterDiff"><option value="all">All Difficulties</option></select>
+                <select id="filterMap"><option value="all">All Maps</option></select>
+                <select id="filterPlayers"><option value="all">1P &amp; 2P</option><option value="1">1 Player</option><option value="2">2 Players</option></select>
+              </div>
+              <div class="board-src" id="boardSrc">
+                <button type="button" data-src="local" class="sel">This device</button>
+                <button type="button" data-src="global">Global</button>
+              </div>
+              <div class="board-src" id="boardPeriod" style="display:none">
+                <button type="button" data-period="week" class="sel">This week</button>
+                <button type="button" data-period="all">All time</button>
+              </div>
+              <div id="boardTable" class="board-table"></div>
+            </div>
+            <div class="setup-panel">
+              <div class="panel-head"><span>Backup &amp; Transfer</span><span>JSON</span></div>
+              <div class="btn-row">
+                <button id="exportBoardBtn" class="mini-btn">Export JSON</button>
+                <button id="importBoardBtn" class="mini-btn">Import JSON</button>
+                <button id="clearBoardBtn" class="mini-btn danger">Clear Board</button>
+                <input id="importFile" type="file" accept=".json,application/json" style="display:none">
+              </div>
+              <p class="form-note">Scores are saved in this browser's local storage. Export a JSON backup to move your Coin record between GitHub Pages and Cloudflare Pages.</p>
+            </div>
+          </div>
+
+          <!-- 2P PHONE LINK -->
+          <div class="tab-pane" id="tabLink">
+            <div class="setup-panel">
+              <div class="panel-head"><span>Two-Phone Co-op Link</span><span>NO SERVER REQUIRED</span></div>
+              <p class="form-note" style="margin:0 0 10px">
+                Both phones open this same HTTPS page. Phone A creates an <b>Offer code</b>, Phone B pastes it to create an <b>Answer code</b>, and Phone A pastes that Answer back. The game then runs peer-to-peer over WebRTC: Phone A is <b>P1 (host)</b>, Phone B is <b>P2</b>. Works over the same Wi-Fi, a mobile hotspot, or Bluetooth network tethering (Bluetooth PAN). For real internet pairing, enable the public STUN option below.
+              </p>
+              <div class="link-notice">Browsers cannot stream game data over Bluetooth audio/HID alone; a Bluetooth <b>gamepad</b> works via Local Co-op, while two <b>phones</b> use this WebRTC link over Bluetooth tethering / hotspot / Wi-Fi.</div>
+              <label class="check-label" style="margin-top:10px"><input type="checkbox" id="stunCheck"> Use public STUN server (for pairing over the internet)</label>
+              <div class="link-status" id="linkStatus">STATUS: IDLE</div>
+            </div>
+
+            <div class="setup-panel">
+              <div class="panel-head"><span>Step 1 · Host (Phone A)</span><span>CREATE OFFER</span></div>
+              <div class="btn-row"><button id="createOfferBtn" class="mini-btn">Create Offer Code</button><button id="copyOfferBtn" class="mini-btn">Copy Offer</button></div>
+              <textarea id="offerCode" class="code-box" placeholder="Click 'Create Offer Code' to generate..." spellcheck="false"></textarea>
+            </div>
+
+            <div class="setup-panel">
+              <div class="panel-head"><span>Step 2 · Guest (Phone B)</span><span>JOIN OFFER</span></div>
+              <textarea id="guestOfferInput" class="code-box" placeholder="Paste Phone A's Offer code here..." spellcheck="false"></textarea>
+              <div class="btn-row"><button id="joinOfferBtn" class="mini-btn">Join &amp; Create Answer</button><button id="copyAnswerBtn" class="mini-btn">Copy Answer</button></div>
+              <textarea id="answerCode" class="code-box" placeholder="Answer code appears here..." spellcheck="false"></textarea>
+            </div>
+
+            <div class="setup-panel">
+              <div class="panel-head"><span>Step 3 · Host (Phone A)</span><span>COMPLETE LINK</span></div>
+              <textarea id="hostAnswerInput" class="code-box" placeholder="Paste Phone B's Answer code here..." spellcheck="false"></textarea>
+              <div class="btn-row">
+                <button id="completeLinkBtn" class="mini-btn">Complete Link</button>
+                <button id="deployLinkBtn" class="mini-btn primary">Deploy Linked Co-op →</button>
+                <button id="closeLinkBtn" class="mini-btn danger">Disconnect</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONTROLS -->
+          <div class="tab-pane" id="tabControls">
+            <div class="setup-panel">
+              <div class="panel-head"><span>Player 1 · Keyboard + Mouse</span><span>P1</span></div>
+              <div class="ctrl-grid">
+                <span><kbd>W A S D</kbd> Move</span><span><kbd>Mouse</kbd> Aim</span>
+                <span><kbd>Left Click</kbd> / <kbd>J</kbd> Fire</span><span><kbd>Space</kbd> Dash</span>
+                <span><kbd>R</kbd> Reload</span><span><kbd>Q</kbd> / <kbd>E</kbd> Rotate aim</span>
+                <span><kbd>Esc</kbd> Pause</span><span>Auto-aim when mouse is idle</span>
+              </div>
+            </div>
+            <div class="setup-panel">
+              <div class="panel-head"><span>Player 2 · Second Keyboard</span><span>P2</span></div>
+              <div class="ctrl-grid">
+                <span><kbd>Arrow Keys</kbd> Move</span><span><kbd>/</kbd> / <kbd>Right Shift</kbd> / <kbd>Num 0</kbd> Fire</span>
+                <span><kbd>Enter</kbd> / <kbd>Num 1</kbd> Dash</span><span><kbd>.</kbd> / <kbd>Num 2</kbd> Reload</span>
+                <span>Auto-aim nearest monster</span>
+              </div>
+            </div>
+            <div class="setup-panel">
+              <div class="panel-head"><span>Gamepad (USB / Bluetooth HID)</span><span>GAMEPAD API</span></div>
+              <div class="ctrl-grid">
+                <span><kbd>Left Stick</kbd> Move</span><span><kbd>Right Stick</kbd> Aim (auto-aim if centered)</span>
+                <span><kbd>RT</kbd> / <kbd>A / Cross</kbd> Fire</span><span><kbd>B / Circle</kbd> / <kbd>LB</kbd> Dash</span>
+                <span><kbd>X / Square</kbd> Reload</span><span><kbd>Start</kbd> Pause</span>
+                <span>Pair 2 gamepads for 2P co-op, or 1 gamepad + keyboard</span>
+              </div>
+            </div>
+            <div class="setup-panel">
+              <div class="panel-head"><span>Phone Touch</span><span>MOBILE</span></div>
+              <div class="ctrl-grid">
+                <span><kbd>Left Joystick</kbd> Move</span><span><kbd>FIRE</kbd> / <kbd>DASH</kbd> / <kbd>RELOAD</kbd> Buttons</span>
+                <span>Auto-aim nearest monster</span><span>Use the 2P Phone Link tab for two phones</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="lobby-foot">
+        <span class="foot-tech">100% STATIC HTML5 · NO SERVER · SAVE COIN LOCALLY · GITHUB PAGES / CLOUDFLARE PAGES READY</span>
+        <span class="foot-links">
+          <a href="../">PEACEPANDACOIN</a>
+          <a href="../privacy.html">PRIVACY</a>
+          <a href="../terms.html">TERMS</a>
+          <a href="../contact.html">CONTACT</a>
+        </span>
+      </footer>
+    </section>
+
+    <!-- ================= GAME ================= -->
+    <section id="game" class="screen">
+      <canvas id="gameCanvas"></canvas>
+
+      <div class="hud">
+        <div class="hud-top">
+          <div class="hud-left">
+            <div class="status-card" id="p1Card">
+              <div class="status-row"><span class="p-tag p1">P1</span><span class="status-name" id="p1Name">P1</span><span class="status-lv" id="p1Lv">LV.1</span></div>
+              <div class="bar hp-bar"><div id="p1HpFill" class="bar-fill"></div><span id="p1HpText">140 / 140</span></div>
+              <div class="bar xp-bar"><div id="p1XpFill" class="bar-fill"></div></div>
+              <div class="status-weapon"><span id="p1Weapon">Pulse Rifle</span><span id="p1Ammo" class="ammo">30 / 30</span><span id="p1Dash" class="dash-ind">DASH</span></div>
+              <div id="p1Down" class="down-note">DOWNED — P2 stand nearby to revive</div>
+            </div>
+            <div class="status-card" id="p2Card" style="display:none">
+              <div class="status-row"><span class="p-tag p2">P2</span><span class="status-name" id="p2Name">P2</span><span class="status-lv" id="p2Lv">LV.1</span></div>
+              <div class="bar hp-bar"><div id="p2HpFill" class="bar-fill"></div><span id="p2HpText">115 / 115</span></div>
+              <div class="bar xp-bar"><div id="p2XpFill" class="bar-fill"></div></div>
+              <div class="status-weapon"><span id="p2Weapon">Mag-Rail Sniper</span><span id="p2Ammo" class="ammo">6 / 6</span><span id="p2Dash" class="dash-ind">DASH</span></div>
+              <div id="p2Down" class="down-note">DOWNED — P1 stand nearby to revive</div>
+            </div>
+          </div>
+
+          <div class="hud-center">
+            <div class="map-title"><span id="hudSeason">SEASON 01</span><b id="hudMapName">Neon Bay</b></div>
+            <div class="wave-line"><span id="hudWave">WAVE 0</span><span class="sep">·</span><span id="hudDiff">VETERAN</span><span class="sep">·</span><span id="hudKills">0 KILLS</span></div>
+            <div class="coin-banner"><span class="coin-diamond"></span><span id="hudCoin">0</span> <small>COIN</small></div>
+            <div class="wave-progress"><div id="waveProgressFill"></div></div>
+            <div id="waveHint" class="wave-hint">HOSTILES INBOUND</div>
+          </div>
+
+          <div class="hud-right">
+            <div class="board-head"><span>KILL FEED</span><span>LIVE</span></div>
+            <div id="feedList" class="feed-list"></div>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="minimap-wrap">
+            <canvas id="minimap" width="168" height="168"></canvas>
+            <div class="minimap-label" id="minimapLabel">NEON BAY</div>
+          </div>
+          <div class="controls-hint" id="hudControls">WASD Move · Mouse Aim · Click Fire · Space Dash · R Reload · Esc Pause</div>
+          <button id="pauseBtn" class="pause-btn">II PAUSE</button>
+        </div>
+        <div id="hitMarker" class="hit-marker"></div>
+      </div>
+
+      <!-- Touch controls -->
+      <div id="touchControls" class="touch-controls">
+        <div id="joyZone" class="joy-zone"><div id="joyKnob" class="joy-knob"></div></div>
+        <div id="touchFire" class="touch-fire">FIRE</div>
+        <div id="touchDash" class="touch-dash">DASH</div>
+        <div id="touchReload" class="touch-reload">RLD</div>
+      </div>
+
+      <!-- Pause -->
+      <div id="pauseOverlay" class="modal hidden">
+        <div class="modal-box">
+          <div class="modal-eyebrow">MISSION PAUSED</div>
+          <h2>TAKE A BREATHER</h2>
+          <p>Your Coin progress is safe in this run. Resume or abort to bank your Coin on the leaderboard.</p>
+          <div class="modal-actions">
+            <button id="resumeBtn" class="start-btn" style="height:46px"><span>RESUME</span></button>
+            <button id="abortBtn" class="mini-btn">END RUN &amp; SAVE COIN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over -->
+      <div id="overOverlay" class="modal hidden">
+        <div class="modal-box">
+          <div class="modal-eyebrow" id="overEyebrow">RUN COMPLETE</div>
+          <h2 id="overTitle">SQUAD WIPED</h2>
+          <div class="over-coin"><span class="coin-diamond"></span><b id="overCoin">0</b><small>COIN EARNED · PPC</small></div>
+          <div class="over-grid">
+            <div><b id="overWave">0</b><span>WAVE REACHED</span></div>
+            <div><b id="overKills">0</b><span>MONSTERS KILLED</span></div>
+            <div><b id="overMap">Neon Bay</b><span>MAP</span></div>
+            <div><b id="overDiff">Veteran</b><span>DIFFICULTY</span></div>
+          </div>
+          <p id="overSaved" class="saved-note">Saved to your local Coin Board.</p>
+          <div class="modal-actions">
+            <button id="retryBtn" class="start-btn" style="height:46px"><span>PLAY AGAIN</span></button>
+            <button id="menuBtn" class="mini-btn">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/link.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

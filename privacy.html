@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy | PeacePandaCoin</title>
-  <meta name="description" content="PeacePandaCoin Privacy Policy: local saves, Google AdSense ads, cookies, and data deletion." />
+  <meta name="description" content="PeacePandaCoin Privacy Policy: local saves, the optional global leaderboard, Google AdSense ads and cookies, children and general-audience use, and how to delete your data." />
   <style>
     :root { --green:#1f8a55; --dark:#14653d; --ink:#173326; --muted:#668074; --bg:#f3fff8; }
     * { box-sizing:border-box; }
@@ -18,29 +18,100 @@
     .card { background:rgba(255,255,255,.86); border:1px solid #d9eee3; border-radius:24px; padding:28px; box-shadow:0 18px 45px rgba(20,101,61,.12); }
     a { color:var(--green); font-weight:700; }
     .back { display:inline-block; margin-bottom:20px; text-decoration:none; }
+    .meta { color:var(--muted); font-size:.9rem; }
+    table { width:100%; border-collapse:collapse; margin:14px 0 4px; font-size:.95rem; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #d9eee3; vertical-align:top; }
+    th { color:var(--dark); }
   </style>
   <link rel="canonical" href="https://peacepandacoin.com/privacy.html" />
 </head>
 <body>
 <main>
-  <a class="back" href="./">← Back to Game</a>
+  <a class="back" href="./">← Back to PeacePandaCoin</a>
   <header>
-    <img src="./panda.webp" alt="Peace Panda" />
-    <div><h1>Privacy Policy</h1><p>PeacePandaCoin</p></div>
+    <img src="./match3/panda.webp" alt="Peace Panda" />
+    <div><h1>Privacy Policy</h1><p class="meta">PeacePandaCoin · Effective 1 January 2027</p></div>
   </header>
   <div class="card">
-    <p>PeacePandaCoin is a free panda-themed match-3 web game. The current version stores game progress, check-ins, achievements, language, sound settings, and ad consent preferences locally in your browser.</p>
-    <h2>Local Data</h2>
-    <p>Level stars, PeacePandaCoins, items, check-in history, achievements, badges, and sound settings are saved in browser localStorage. The current version does not use a backend account system and does not actively upload this data.</p>
-    <h2>Ads and Cookies</h2>
-    <p>The game may use Google AdSense. Ad providers may use cookies, device identifiers, IP addresses, browser information, and ad interaction data to provide ads, frequency control, fraud prevention, and performance reporting. You can choose personalized or non-personalized ads in the game and manage your preferences through your browser and Google Ads settings.</p>
-    <h2>Children's Privacy</h2>
-    <p>The game does not actively collect personal identifiers such as names, phone numbers, or addresses. If the game is used by children, applicable child privacy laws must be followed, and a guardian should review this policy.</p>
-    <h2>Data Deletion</h2>
-    <p>You can clear browser site data to delete local progress and ad consent records. If accounts, cloud saves, or backend services are added in the future, we will add account deletion, data export, and data deletion processes.</p>
-    <h2>Contact Us</h2>
-    <p>Questions about this policy, your local game data, or ad consent? Email <a class="c-mail" href="#" data-e="ZG9AZmFuc2xlZS5jb20="></a> and we will reply within 7 business days.</p>
-    <p>PeacePandaCoin is an independent free web game published by the PeacePandaCoin team.</p>
+    <p>PeacePandaCoin is a free panda-themed website suitable for all ages: a match-3 game at <a href="./match3/">peacepandacoin.com/match3/</a> plus a panda zoo guide on the home page. This policy explains what is stored on your device, what the optional leaderboard sends to our server, and how advertising works. The short version: there is no account, we never ask for your real name, email, phone number or address, and nothing leaves your browser unless you choose to join the leaderboard.</p>
+
+    <h2>What we do not collect</h2>
+    <ul>
+      <li>No account registration, no password, no login.</li>
+      <li>No real name, email address, phone number or postal address.</li>
+      <li>No precise location, contacts, camera or microphone access.</li>
+      <li>No payment or financial information — the game has no purchases.</li>
+    </ul>
+
+    <h2>Data stored on your device</h2>
+    <p>Progress and settings are saved in your browser's <em>localStorage</em> on your own device:</p>
+    <table>
+      <tr><th>What</th><th>Why</th></tr>
+      <tr><td>Level stars, PeacePandaCoins (PPC) balance, items, daily check-in history, achievements and badges</td><td>So your progress survives a page reload</td></tr>
+      <tr><td>Language and sound settings</td><td>To remember your preferences</td></tr>
+      <tr><td>Ad consent choice</td><td>To remember how you want ads shown</td></tr>
+      <tr><td>A random local player token and any display name you typed</td><td>Only if you use the leaderboard, to recognise your own device and to sign score submissions</td></tr>
+    </table>
+    <p>This local data stays in your browser. We cannot read it, and it is not transmitted anywhere unless you submit a score to the leaderboard.</p>
+
+    <h2>Leaderboard (optional, server-side)</h2>
+    <p>The leaderboard is opt-in. If you submit a score, the following is sent to our database: the display name you chose (2–16 characters), your score, the level reached, the submission time, and a random player token that identifies the same device across submissions so we can keep your personal best.</p>
+    <ul>
+      <li><strong>Publicly visible:</strong> your display name, score, level and rank on the weekly and all-time boards.</li>
+      <li><strong>Never shown publicly:</strong> your player token and your personal submission history.</li>
+      <li><strong>The display name is your choice.</strong> Please use a nickname rather than your real full name.</li>
+      <li><strong>Anti-cheat:</strong> each game session issues a one-time ticket so scores cannot be replayed. We do not store IP addresses for the leaderboard; rate limiting uses short-lived session counters.</li>
+      <li><strong>Retention:</strong> session tickets are deleted automatically after 7 days. Leaderboard entries stay while the board is running and are removed on request.</li>
+    </ul>
+
+    <h2>Advertising and cookies</h2>
+    <p>This site is supported by Google AdSense. Google and its partners may set cookies and use device identifiers, IP address, browser information and ad interaction data to serve ads, measure performance, cap frequency and prevent fraud.</p>
+    <ul>
+      <li><strong>Ads may be personalized.</strong> AdSense is enabled for interest-based advertising, so Google may use your activity on this and other sites to choose which ads you see, including remarketing. This does not mean your data is sold.</li>
+      <li><strong>You can opt out.</strong> Turn off ad personalization at <a href="https://myadcenter.google.com/" rel="nofollow noopener" target="_blank">My Ad Center</a>, and clear cookies in your browser settings at any time. Ads will still appear, but they will be less relevant.</li>
+      <li><strong>EEA, UK and Switzerland.</strong> If you visit from those regions, personalized ads and non-essential cookies are used only with your consent, collected through Google's certified consent message on your first visit. You can change or withdraw that choice at any time.</li>
+      <li>Google's own practices are described on the <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener" target="_blank">Google privacy and terms</a> page.</li>
+    </ul>
+
+    <h2>Children and general audience</h2>
+    <p>PeacePandaCoin is intended for a general audience of all ages. It is not directed to children under 13, and we do not knowingly collect personal information from children under 13. Nothing personal is required to play:</p>
+    <ul>
+      <li>No account, no email, no phone number and no real name are requested anywhere on the site.</li>
+      <li>The leaderboard name is optional and self-chosen; a nickname is enough, and we ask players not to use a real full name.</li>
+      <li>Players under 13 should use the site with a parent or guardian and should not put personal details in a leaderboard name.</li>
+      <li>If a parent or guardian believes a child has submitted information, contact us and we will delete it.</li>
+    </ul>
+
+    <h2>Service providers</h2>
+    <p>We use a small number of processors, and only for the purposes above:</p>
+    <table>
+      <tr><th>Provider</th><th>Purpose</th><th>Location</th></tr>
+      <tr><td>Google AdSense</td><td>Serving ads, measuring ad performance and consent management</td><td>Global</td></tr>
+      <tr><td>Supabase</td><td>Database and server functions behind the leaderboard</td><td>United States (Oregon)</td></tr>
+      <tr><td>GitHub Pages</td><td>Static hosting of this website</td><td>United States</td></tr>
+    </table>
+    <p>We do not sell personal information, and we do not share leaderboard data with anyone other than the providers listed above.</p>
+
+    <h2>Your rights</h2>
+    <p>Depending on where you live (for example the EEA, the UK, California or other US states), you may have the right to access, correct, export or delete the data associated with your leaderboard entry, and to object to certain processing. Because we hold no account and no contact details, deletion is normally instant and local:</p>
+    <ul>
+      <li><strong>Local data:</strong> clear this site's data in your browser (site settings → clear data) and all progress, settings and your local token are gone.</li>
+      <li><strong>Leaderboard entry:</strong> email us the display name and approximate score, and we will remove the entry.</li>
+      <li><strong>Ads:</strong> manage cookies in your browser and ad settings in My Ad Center.</li>
+    </ul>
+
+    <h2>Data deletion</h2>
+    <p>Clearing your browser's site data deletes all local progress and your player token, which also disconnects your device from your leaderboard entry. To have the server-side entry itself removed, contact us and we will delete it within 7 business days. Expired session tickets are cleaned up automatically every week.</p>
+
+    <h2>Security</h2>
+    <p>The site is served over HTTPS. Leaderboard writes use one-time session tickets and a non-guessable player token, and the database is reachable only through restricted server functions. No system is perfectly secure, but we keep the data we hold to the minimum needed for a score board.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If the site gains features that change how data is handled — for example panda merchandise checkout or a rewards programme — we will update this page and the effective date above before those features go live.</p>
+
+    <h2>Contact us</h2>
+    <p>Questions about this policy, your local game data, a leaderboard entry, or ad consent? Email <a class="c-mail" href="#" data-e="ZG9AZmFuc2xlZS5jb20="></a> and we will reply within 7 business days.</p>
+    <p class="meta">PeacePandaCoin is an independent free web game published by the PeacePandaCoin team. See also our <a href="./terms.html">Terms of Service</a>.</p>
   </div>
   <p><a href="./contact.html">Contact Us</a></p>
 </main>
