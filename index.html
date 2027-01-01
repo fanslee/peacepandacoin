@@ -226,6 +226,8 @@
     .travel-logo { position: relative; overflow: hidden; }
     .travel-logo i { font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: #9db2a3; }
     .travel-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #fff; }
+    /* partner brand marks (SVG) — keep whole logo visible, never crop it */
+    .travel-logo img.travel-brand { object-fit: contain; padding: 11px; box-sizing: border-box; }
     /* on-chain PPC band — same shell as .travel, wider copy column */
     .travel-token-band .travel-copy { flex: 1 1 430px; }
     .travel-token-band .travel-copy p { max-width: 42em; }
@@ -748,27 +750,32 @@
       <!-- ===================================================================
            ===== Travel partners (CPS slots) ================================
            ===================================================================
-           GO LIVE (same 3 steps for every slot):
-             1) replace href="#" with the tracking / affiliate URL
-             2) add  target="_blank"
-             3) change <em>coming soon</em> to <em>via Brand</em>
+           LIVE NOW
+             01 flights  Trip.com   own long link (Allianceid + SID below, never delete)
+             05 esim     Yesim      Travelpayouts short link yesim.tpk.lu/bQiyiwoO
+           STILL TO FILL (href="#")
+             02 hotels   Booking.com   03 tours  Tripadvisor   04 stays  Hotels.com
 
-           PLANNED PROGRAM PER SLOT (commission / cookie checked 2027-01):
-             01 flights   Trip.com Partners      up to ~7% hotels, 30d   https://www.trip.com/partners/
-                          fallback: Expedia Group  up to 4%, 7d        https://creator.expediagroup.com/affiliates
-                          fallback: Aviasales via Travelpayouts  1.1-1.3%, 30d
-             02 hotels    Agoda                  4-5% tiered, 1d        https://partners.agoda.com/
-                          fallback: Booking.com via CJ  4%, session-only (no cookie)
-                          https://www.cj.com/en-gb/publisher/partners/booking.com/sign-up
-             03 tours     GetYourGuide           8%+, 31d               https://partner.getyourguide.com/
-                          fallback: Klook  https://affiliate.klook.com/
-                          fallback: KKday  https://kkpartners.kkday.com/
-             04 trains    Trainline              up to 4%, 30d          https://www.thetrainline.com/about-us/partnerships
-                          fallback: Omio  https://www.omio.co.uk/corporate/omio-b2b/
-             05 esim      Airalo (Impact)        15% new / 10% repeat, 30d
-                          https://www.airalo.com/m/resources/airalo-affiliate-program
+           BRAND ICONS — assets/travel/, cut from Travelpayouts brand art
+             (img.wway.io/travelpayouts/brands/icon/<id>@svg)
+             trip.svg 121 · booking.svg 84 · tripadvisor.svg 149 · hotels.svg 637 · yesim.svg 224
+             all drawn inside .travel-logo with object-fit:contain, never cropped
 
-           One account covers many of the above: Travelpayouts
+           GO LIVE (each remaining slot):
+             1) replace href="#" with the tracking URL from that partner's dashboard
+             2) keep target="_blank" rel="sponsored nofollow noopener"
+             3) change <em>coming soon</em> to <em>Brand</em>
+
+           SLOT 04 NOTE: the first plan had trains / Trainline here; it now runs as
+             stays / Hotels.com to match the icon set. To go back to trains, restore
+             data-cps="trains" + data-partner="trainline" and drop in a Trainline icon.
+
+           PROGRAM ENTRY POINTS
+             Trip.com            https://www.trip.com/partners/
+             Booking.com via CJ  https://www.cj.com/en-gb/publisher/partners/booking.com/sign-up
+             Tripadvisor / Hotels.com / Yesim — check the Travelpayouts brand directory
+             https://www.travelpayouts.com/brands-directory/
+             Travelpayouts sign-up (one account covers several of these)
              https://passport.travelpayouts.com/registration
            Keep rel="sponsored nofollow noopener" on every outbound paid link.
            =================================================================== -->
@@ -782,28 +789,29 @@
                Params: Allianceid=5846562 / SID=158296825 are the commission keys — never delete them.
                trip_sub1 = brand, trip_sub2 = placement. Change only trip_sub2 to tell placements apart. -->
           <a class="travel-item" href="https://www.trip.com/?Allianceid=5846562&amp;SID=158296825&amp;trip_sub1=peacepandacoin&amp;trip_sub2=home-flights" target="_blank" data-cps="flights" data-partner="trip.com" rel="sponsored nofollow noopener" aria-label="Book flights on Trip.com">
-            <span class="travel-logo">✈</span>
+            <span class="travel-logo"><img class="travel-brand" src="./assets/travel/trip.svg" alt="Trip.com" loading="lazy"></span>
             <span>Flights<em>Trip.com</em></span>
           </a>
           <!-- slot 02 · hotels · Agoda (fallback: Booking.com via CJ, session-only tracking) -->
-          <a class="travel-item" href="#" target="_blank" data-cps="hotels" data-partner="agoda" rel="sponsored nofollow noopener" aria-label="Hotels partner">
-            <span class="travel-logo">🏨</span>
-            <span>Hotels<em>coming soon</em></span>
+          <a class="travel-item" href="#" target="_blank" data-cps="hotels" data-partner="booking.com" rel="sponsored nofollow noopener" aria-label="Hotels partner">
+            <span class="travel-logo"><img class="travel-brand" src="./assets/travel/booking.svg" alt="Booking.com" loading="lazy"></span>
+            <span>Hotels<em>Booking.com</em></span>
           </a>
           <!-- slot 03 · tours · GetYourGuide (fallback: Klook / KKday) -->
-          <a class="travel-item" href="#" target="_blank" data-cps="tours" data-partner="getyourguide" rel="sponsored nofollow noopener" aria-label="Panda tours partner">
-            <span class="travel-logo">🐾</span>
-            <span>Panda tours<em>coming soon</em></span>
+          <a class="travel-item" href="#" target="_blank" data-cps="tours" data-partner="tripadvisor" rel="sponsored nofollow noopener" aria-label="Panda tours partner">
+            <span class="travel-logo"><img class="travel-brand" src="./assets/travel/tripadvisor.svg" alt="Tripadvisor" loading="lazy"></span>
+            <span>Panda tours<em>Tripadvisor</em></span>
           </a>
           <!-- slot 04 · trains · Trainline (fallback: Omio) -->
-          <a class="travel-item" href="#" target="_blank" data-cps="trains" data-partner="trainline" rel="sponsored nofollow noopener" aria-label="Trains partner">
-            <span class="travel-logo">🚄</span>
-            <span>Trains<em>coming soon</em></span>
+          <a class="travel-item" href="#" target="_blank" data-cps="stays" data-partner="hotels.com" rel="sponsored nofollow noopener" aria-label="Stays partner">
+            <span class="travel-logo"><img class="travel-brand" src="./assets/travel/hotels.svg" alt="Hotels.com" loading="lazy"></span>
+            <span>Stays<em>Hotels.com</em></span>
           </a>
           <!-- slot 05 · esim · Airalo via Impact (15% new customer / 10% repeat, 30d) -->
-          <a class="travel-item" href="#" target="_blank" data-cps="esim" data-partner="airalo" rel="sponsored nofollow noopener" aria-label="eSIM partner">
-            <span class="travel-logo">📶</span>
-            <span>eSIM<em>coming soon</em></span>
+          <!-- slot 05 · esim · LIVE — Yesim via Travelpayouts (short link resolves to sjv.io → yesim.tech) -->
+          <a class="travel-item" href="https://yesim.tpk.lu/bQiyiwoO" target="_blank" data-cps="esim" data-partner="yesim" rel="sponsored nofollow noopener" aria-label="Yesim eSIM">
+            <span class="travel-logo"><img class="travel-brand" src="./assets/travel/yesim.svg" alt="Yesim" loading="lazy"></span>
+            <span>eSIM<em>Yesim</em></span>
           </a>
         </div>
         <p class="travel-note">Paid partner links are marked <em>sponsored</em> and open in a new tab. We may earn a commission when you book — the price you pay stays the same.</p>
