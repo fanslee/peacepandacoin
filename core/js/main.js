@@ -22,10 +22,17 @@
   let savedThisRun = false;
   let lastFrame = 0, lastNetAt = 0, padCheckAt = 0, lastRenderState = null;
 
+  const RULES = window.PPC_RULES || { lives: 12, adRewardLives: 3, adWatchSeconds: 5 };
+  const ADS = window.PPC_ADS || { enabled: false, slots: {} };
+  let livesLeft = Number(RULES.lives) || 12;
+  let outLivesOpen = false;
+  let adTimer = null;
+
   function showScreen(id) {
     $('lobby').classList.toggle('active', id === 'lobby');
     $('game').classList.toggle('active', id === 'game');
     if (id === 'game') renderer.resize();
+    else fillAd('lobby');
   }
   function showTab(name) {
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
@@ -323,6 +330,7 @@
     });
     renderer.clearEffects();
     renderer.updateCamera(game.snapshot(), 0, true);
+    resetLives();
     input.enabled = true;
     $('pauseOverlay').classList.add('hidden');
     $('overOverlay').classList.add('hidden');
@@ -348,6 +356,9 @@
     game = null; guestState = null;
     $('pauseOverlay').classList.add('hidden');
     $('overOverlay').classList.add('hidden');
+    if (adTimer) { clearInterval(adTimer); adTimer = null; }
+    outLivesOpen = false;
+    $('livesOverlay').classList.add('hidden');
     if (mode === 'link-guest' && link) { link.close(); link = null; }
     mode = 'offline';
     showScreen('lobby');
@@ -355,9 +366,11 @@
   }
   function togglePause() {
     if (mode === 'link-guest') { returnToLobby(); return; }
-    if (!game || game.over) return;
+    if (outLivesOpen) return;
+    if (!game || game.over || game.squadWiped) return;
     game.paused = !game.paused;
     $('pauseOverlay').classList.toggle('hidden', !game.paused);
+    if (game.paused) fillAd('pause');
   }
   function finishRun(state) {
     if (savedThisRun) return;
@@ -390,7 +403,116 @@
     $('overDiff').textContent = S.DIFFICULTIES[state.diff] ? S.DIFFICULTIES[state.diff].name : state.diff;
     $('overSaved').textContent = mode === 'link-guest' ? 'Host saved this run to the Coin Board.' : 'Saved to your local Coin Board (PeacePandaCoin · PPC).';
     $('overOverlay').classList.remove('hidden');
+    fillAd('over');
     refreshBoard();
+  }
+
+  /* ---------------- Lives & sponsored breaks ---------------- */
+  /* AdSense only fills an <ins> while it is visible, so each panel pushes its
+     slot once on open. The reward is tied to the countdown, never to a click —
+     nothing here asks anyone to click an ad. */
+  function fillAd(name) {
+    if (!ADS.enabled) return;
+    const box = document.querySelector('.ad-slot[data-ad="' + name + '"]');
+    if (!box) return;
+    const ins = box.querySelector('ins.adsbygoogle');
+    if (!ins || ins.dataset.ppcFilled) return;
+    ins.dataset.ppcFilled = '1';
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
+    catch (e) { box.classList.add('no-fill'); }
+  }
+
+  function updateLivesHud() {
+    const num = $('hudLives');
+    if (num) num.textContent = livesLeft;
+    const pill = $('livesPill');
+    if (pill) pill.classList.toggle('low', livesLeft <= 3);
+  }
+
+  function resetLives() {
+    livesLeft = Number(RULES.lives) || 12;
+    outLivesOpen = false;
+    if (adTimer) { clearInterval(adTimer); adTimer = null; }
+    const box = $('livesOverlay');
+    if (box) box.classList.add('hidden');
+    updateLivesHud();
+  }
+
+  function reviveSquad() {
+    if (!game) return;
+    game.paused = false;
+    game.squadWiped = false;
+    game.players.forEach(p => {
+      const def = S.CHARACTERS[p.character];
+      p.downed = false;
+      p.revive = 0;
+      p.hp = Math.round(p.maxHp * 0.75);
+      p.vx = 0; p.vy = 0;
+      p.spawnProtect = 2.5;
+      if (def) p.ammo = def.weapon.mag;
+      /* clear the ring around the spawn so nobody dies again mid-revive */
+      game.monsters = game.monsters.filter(m => m.boss || Math.hypot(m.x - p.x, m.y - p.y) > 280);
+    });
+    if (typeof game.pushFeed === 'function') game.pushFeed('SQUAD REVIVED · ' + livesLeft + ' LIVES LEFT', '#00E5FF', 'revive');
+    updateLivesHud();
+  }
+
+  function handleSquadWiped() {
+    if (mode === 'link-guest') return;
+    if (livesLeft > 0) { livesLeft--; updateLivesHud(); reviveSquad(); return; }
+    showOutOfLives();
+  }
+
+  function showOutOfLives() {
+    if (outLivesOpen) return;
+    outLivesOpen = true;
+    const reward = Number(RULES.adRewardLives) || 3;
+    $('livesZero').textContent = '0';
+    $('livesReward').textContent = reward;
+    $('adCountdown').classList.add('hidden');
+    $('adCountdown').classList.remove('done');
+    $('adCountBar').style.width = '0%';
+    const btn = $('livesAdBtn');
+    btn.disabled = false;
+    btn.querySelector('span').textContent = 'TAKE THE AD BREAK · +' + reward + ' LIVES';
+    $('livesOverlay').classList.remove('hidden');
+    fillAd('lives');
+  }
+
+  function startAdBreak() {
+    if (adTimer) return;
+    const total = Math.max(1, Number(RULES.adWatchSeconds) || 5);
+    let left = total;
+    const box = $('adCountdown'), bar = $('adCountBar'), txt = $('adCountText');
+    box.classList.remove('hidden');
+    box.classList.remove('done');
+    $('livesAdBtn').disabled = true;
+    bar.style.width = '0%';
+    txt.textContent = 'SPONSOR BREAK · ' + left + 's';
+    adTimer = setInterval(() => {
+      left--;
+      bar.style.width = Math.round(((total - left) / total) * 100) + '%';
+      if (left > 0) { txt.textContent = 'SPONSOR BREAK · ' + left + 's'; return; }
+      clearInterval(adTimer); adTimer = null;
+      box.classList.add('done');
+      txt.textContent = 'BREAK COMPLETE · SQUAD RESTORED';
+      livesLeft += Number(RULES.adRewardLives) || 3;
+      outLivesOpen = false;
+      $('livesOverlay').classList.add('hidden');
+      reviveSquad();
+    }, 1000);
+  }
+
+  function endRunFromLives() {
+    if (adTimer) { clearInterval(adTimer); adTimer = null; }
+    outLivesOpen = false;
+    $('livesOverlay').classList.add('hidden');
+    if (!game) { returnToLobby(); return; }
+    game.paused = false;
+    game.over = true;
+    const st = game.snapshot();
+    st.coin = game.totalCoin;
+    finishRun(st);
   }
 
   /* ---------------- HUD ---------------- */
@@ -481,6 +603,7 @@
         renderer.updateCamera(st, dt, false);
         renderer.draw(st, t, input.mouse);
         updateHUD(st);
+        if (game.squadWiped && !outLivesOpen) handleSquadWiped();
         if (game.over) finishRun(st);
       }
     } else if (now - padCheckAt > 600) {
@@ -523,6 +646,9 @@
       startHostGame(isLinkHost);
     });
     $('menuBtn').addEventListener('click', returnToLobby);
+    $('livesAdBtn').addEventListener('click', startAdBreak);
+    $('livesEndBtn').addEventListener('click', endRunFromLives);
+    fillAd('lobby');
 
     window.addEventListener('resize', () => renderer.resize());
     requestAnimationFrame(frame);

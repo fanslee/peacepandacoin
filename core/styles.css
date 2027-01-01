@@ -354,3 +354,59 @@ kbd { display: inline-block; font-family: var(--mono); font-size: 10px; color: v
   .coin-banner { font-size: 16px; }
   #minimap { width: 96px; height: 96px; }
 }
+
+/* ================= ADS ================= */
+.ad-bar { position: relative; z-index: 1; padding: 0 44px 10px; flex: 0 0 auto; }
+.ad-slot {
+  position: relative; border: 1px solid var(--line); background: rgba(7,9,13,.62);
+  padding: 7px 10px 9px; min-height: 62px; overflow: hidden;
+}
+.ad-slot::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 2px; height: 100%;
+  background: linear-gradient(180deg, var(--cyan), rgba(0,229,255,0));
+}
+.ad-tag {
+  display: block; font-family: var(--mono); font-size: 8.5px; letter-spacing: .24em;
+  color: #5C6778; margin-bottom: 4px;
+}
+.ad-slot ins.adsbygoogle { display: block; min-width: 0; }
+.ad-slot.no-fill { display: none; }
+
+.ad-in-modal { margin-top: 16px; min-height: 250px; display: flex; flex-direction: column; justify-content: center; }
+.ad-in-modal ins.adsbygoogle { min-height: 210px; }
+
+/* ================= LIVES ================= */
+.lives-pill {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 7px;
+  padding: 3px 11px; border: 1px solid rgba(232,198,122,.34); background: rgba(232,198,122,.07);
+  font-family: var(--mono); transition: border-color .2s, background .2s;
+}
+.lives-pill .lp-heart { color: var(--magenta); font-size: 11px; line-height: 1; }
+.lives-pill b { font-size: 13px; color: var(--gold); letter-spacing: .04em; }
+.lives-pill small { font-size: 9px; letter-spacing: .16em; color: var(--muted); }
+.lives-pill.low { border-color: rgba(255,45,149,.6); background: rgba(255,45,149,.1); animation: pulse 1.15s infinite; }
+.lives-pill.low b { color: var(--magenta); }
+
+.lives-box { width: min(520px, 94vw); max-height: 92vh; overflow-y: auto; }
+.lives-count { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 12px 0 10px; }
+.lives-count b { font-family: var(--mono); font-size: 42px; line-height: 1; color: var(--magenta); text-shadow: 0 0 24px rgba(255,45,149,.42); }
+.lives-count small { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; color: var(--muted); }
+
+.ad-countdown { margin-top: 12px; }
+.ad-count-bar { height: 5px; background: rgba(255,255,255,.08); overflow: hidden; }
+.ad-count-bar > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--gold)); transition: width .3s linear; }
+.ad-countdown span { display: block; margin-top: 6px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--gold); }
+.ad-countdown.done span { color: var(--acid); }
+
+@media (max-width: 1050px) {
+  .ad-bar { padding: 0 20px 8px; }
+  .ad-in-modal { min-height: 210px; }
+  .ad-in-modal ins.adsbygoogle { min-height: 170px; }
+}
+@media (max-width: 640px) {
+  .ad-bar { padding: 0 12px 6px; }
+  .ad-slot { min-height: 52px; padding: 6px 8px 8px; }
+  .ad-in-modal { min-height: 180px; }
+  .ad-in-modal ins.adsbygoogle { min-height: 140px; }
+  .lives-count b { font-size: 34px; }
+}

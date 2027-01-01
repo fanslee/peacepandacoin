@@ -12,3 +12,29 @@ window.PPC_CORE_SUPABASE = {
   key: 'sb_publishable_LgCutZFaOhJ8JGyWmEfeMg_9p5ulVAt',
   enabled: true
 };
+
+/* Lives + ads (100% static, no server side)
+ *
+ * lives          — revives per run before the run really ends
+ * adRewardLives  — lives granted each time a player finishes the ad break
+ * adWatchSeconds — the visible countdown; the ad must stay on screen that long
+ *
+ * The countdown is not a gate that "sells" an ad view. AdSense does not offer
+ * rewarded video, and paying players to click is against AdSense policy, so the
+ * reward is tied to the waiting time, never to a click.
+ */
+window.PPC_RULES = {
+  lives: 12,
+  adRewardLives: 3,
+  adWatchSeconds: 5
+};
+
+/* AdSense — same publisher as the hub; ads.txt lives at the domain root. */
+window.PPC_ADS = {
+  client: 'ca-pub-6287873141294419',
+  slots: {
+    lobby: '1338418855',
+    result: '6825683285'
+  },
+  enabled: true
+};

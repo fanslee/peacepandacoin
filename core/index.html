@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#07090D">
   <title>PEACE CORE: BLACK RAIN | Solo & Co-op Ops</title>
   <link rel="stylesheet" href="styles.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6287873141294419" crossorigin="anonymous"></script>
   <style>
     /* global Coin board switch */
     .board-src { display: flex; gap: 6px; margin: 0 0 8px; }
@@ -232,6 +233,13 @@
         </div>
       </main>
 
+      <div class="ad-bar" id="adBar">
+        <div class="ad-slot" data-ad="lobby">
+          <span class="ad-tag">SPONSOR</span>
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6287873141294419" data-ad-slot="1338418855" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        </div>
+      </div>
+
       <footer class="lobby-foot">
         <span class="foot-tech">100% STATIC HTML5 · NO SERVER · SAVE COIN LOCALLY · GITHUB PAGES / CLOUDFLARE PAGES READY</span>
         <span class="foot-links">
@@ -271,6 +279,7 @@
             <div class="wave-line"><span id="hudWave">WAVE 0</span><span class="sep">·</span><span id="hudDiff">VETERAN</span><span class="sep">·</span><span id="hudKills">0 KILLS</span></div>
             <div class="coin-banner"><span class="coin-diamond"></span><span id="hudCoin">0</span> <small>COIN</small></div>
             <div class="wave-progress"><div id="waveProgressFill"></div></div>
+            <div class="lives-pill" id="livesPill"><span class="lp-heart">&#9829;</span><b id="hudLives">12</b><small>LIVES</small></div>
             <div id="waveHint" class="wave-hint">HOSTILES INBOUND</div>
           </div>
 
@@ -305,6 +314,10 @@
           <div class="modal-eyebrow">MISSION PAUSED</div>
           <h2>TAKE A BREATHER</h2>
           <p>Your Coin progress is safe in this run. Resume or abort to bank your Coin on the leaderboard.</p>
+          <div class="ad-slot ad-in-modal" data-ad="pause">
+            <span class="ad-tag">SPONSOR</span>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6287873141294419" data-ad-slot="6825683285" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+          </div>
           <div class="modal-actions">
             <button id="resumeBtn" class="start-btn" style="height:46px"><span>RESUME</span></button>
             <button id="abortBtn" class="mini-btn">END RUN &amp; SAVE COIN</button>
@@ -325,10 +338,37 @@
             <div><b id="overDiff">Veteran</b><span>DIFFICULTY</span></div>
           </div>
           <p id="overSaved" class="saved-note">Saved to your local Coin Board.</p>
+          <div class="ad-slot ad-in-modal" data-ad="over">
+            <span class="ad-tag">SPONSOR</span>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6287873141294419" data-ad-slot="6825683285" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+          </div>
           <div class="modal-actions">
             <button id="retryBtn" class="start-btn" style="height:46px"><span>PLAY AGAIN</span></button>
             <button id="menuBtn" class="mini-btn">MAIN MENU</button>
           </div>
+        </div>
+      </div>
+
+      <!-- Out of lives · ad break -->
+      <div id="livesOverlay" class="modal hidden">
+        <div class="modal-box lives-box">
+          <div class="modal-eyebrow" id="livesEyebrow">ALL LIVES SPENT</div>
+          <h2>THE SWARM TOOK THIS ONE</h2>
+          <div class="lives-count"><b id="livesZero">0</b><small>LIVES LEFT</small></div>
+          <p>Every revive is spent. Take the sponsor break below and the squad comes back with <b id="livesReward">3</b> more lives — the ad simply has to stay on screen, you never need to click it.</p>
+          <div class="ad-slot ad-in-modal" data-ad="lives">
+            <span class="ad-tag">SPONSOR</span>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6287873141294419" data-ad-slot="6825683285" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
+          </div>
+          <div id="adCountdown" class="ad-countdown hidden">
+            <div class="ad-count-bar"><div id="adCountBar"></div></div>
+            <span id="adCountText">SPONSOR BREAK · 5s</span>
+          </div>
+          <div class="modal-actions">
+            <button id="livesAdBtn" class="start-btn" style="height:46px"><span>TAKE THE AD BREAK · +3 LIVES</span></button>
+            <button id="livesEndBtn" class="mini-btn">END RUN &amp; BANK COIN</button>
+          </div>
+          <p class="saved-note">Ending here still banks every Coin you scored.</p>
         </div>
       </div>
     </section>

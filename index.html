@@ -220,6 +220,10 @@
     .travel-item:hover .travel-logo { border-style: solid; border-color: var(--green-mid); color: var(--green); box-shadow: 0 10px 22px rgba(20,83,45,.14); }
     .travel-item span { font-size: 10.5px; letter-spacing: .04em; text-align: center; line-height: 1.3; }
     .travel-item em { font-style: normal; display: block; font-size: 9.5px; color: #b3c1b6; }
+    /* logo slot: letters show until you drop a real file into /assets/sol/ */
+    .travel-logo { position: relative; overflow: hidden; }
+    .travel-logo i { font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: #9db2a3; }
+    .travel-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #fff; }
     /* on-chain PPC band — same shell as .travel, wider copy column */
     .travel-token-band .travel-copy { flex: 1 1 430px; }
     .travel-token-band .travel-copy p { max-width: 42em; }
@@ -463,28 +467,47 @@
           </div>
         </div>
         <div class="travel-list">
-          <a class="travel-item" href="https://jup.ag" target="_blank" rel="noopener" aria-label="Jupiter aggregator">
-            <span class="travel-logo">🪐</span>
-            <span>Jupiter<em>swap</em></span>
+          <a class="travel-item" href="https://gmgn.ai/sol/token/8UFARHzuW1JkgEhDx67WqTdG8TpnUHfXVGEB9pdMjgn" target="_blank" rel="noopener" aria-label="GMGN terminal">
+            <span class="travel-logo"><i>GM</i><img src="./assets/sol/gmgn.png" alt="GMGN" loading="lazy" onerror="this.remove()"></span>
+            <span>GMGN<em>terminal</em></span>
           </a>
-          <a class="travel-item" href="https://raydium.io/swap/" target="_blank" rel="noopener" aria-label="Raydium swap">
-            <span class="travel-logo">⚡</span>
-            <span>Raydium<em>swap</em></span>
+          <a class="travel-item" href="https://trade.padre.gg/trade/solana/8UFARHzuW1JkgEhDx67WqTdG8TpnUHfXVGEB9pdMjgn" target="_blank" rel="noopener" aria-label="Terminal by Padre">
+            <span class="travel-logo"><i>TX</i><img src="./assets/sol/padre.png" alt="Terminal" loading="lazy" onerror="this.remove()"></span>
+            <span>Terminal<em>by Padre</em></span>
           </a>
-          <a class="travel-item" href="https://orca.so" target="_blank" rel="noopener" aria-label="Orca swap">
-            <span class="travel-logo">🐋</span>
-            <span>Orca<em>swap</em></span>
+          <a class="travel-item" href="https://axiom.trade/t/8UFARHzuW1JkgEhDx67WqTdG8TpnUHfXVGEB9pdMjgn" target="_blank" rel="noopener" aria-label="Axiom trade">
+            <span class="travel-logo"><i>AX</i><img src="./assets/sol/axiom.png" alt="Axiom" loading="lazy" onerror="this.remove()"></span>
+            <span>Axiom<em>terminal</em></span>
           </a>
-          <a class="travel-item" href="https://phantom.app" target="_blank" rel="noopener" aria-label="Phantom wallet">
-            <span class="travel-logo">👻</span>
-            <span>Phantom<em>wallet</em></span>
+          <a class="travel-item" href="https://pump.fun/coin/8UFARHzuW1JkgEhDx67WqTdG8TpnUHfXVGEB9pdMjgn" target="_blank" rel="noopener" aria-label="Pump.fun">
+            <span class="travel-logo"><i>PF</i><img src="./assets/sol/pumpfun.png" alt="Pump.fun" loading="lazy" onerror="this.remove()"></span>
+            <span>Pump.fun<em>launchpad</em></span>
           </a>
-          <a class="travel-item" href="https://birdeye.so" target="_blank" rel="noopener" aria-label="Birdeye charts">
-            <span class="travel-logo">👁</span>
-            <span>Birdeye<em>charts</em></span>
+          <a class="travel-item" href="https://dexscreener.com/solana/8UFARHzuW1JkgEhDx67WqTdG8TpnUHfXVGEB9pdMjgn" target="_blank" rel="noopener" aria-label="DEX Screener">
+            <span class="travel-logo"><i>DS</i><img src="./assets/sol/dexscreener.png" alt="DEX Screener" loading="lazy" onerror="this.remove()"></span>
+            <span>DEX Screener<em>charts</em></span>
           </a>
+          <a class="travel-item" href="https://www.geckoterminal.com/solana/tokens/8UFARHzuW1JkgEhDx67WqTdG8TpnUHfXVGEB9pdMjgn" target="_blank" rel="noopener" aria-label="GeckoTerminal">
+            <span class="travel-logo"><i>GT</i><img src="./assets/sol/geckoterminal.png" alt="GeckoTerminal" loading="lazy" onerror="this.remove()"></span>
+            <span>GeckoTerminal<em>charts</em></span>
+          </a>
+          <a class="travel-item" href="https://rugcheck.xyz/tokens/8UFARHzuW1JkgEhDx67WqTdG8TpnUHfXVGEB9pdMjgn" target="_blank" rel="noopener" aria-label="RugCheck">
+            <span class="travel-logo"><i>RC</i><img src="./assets/sol/rugcheck.png" alt="RugCheck" loading="lazy" onerror="this.remove()"></span>
+            <span>RugCheck<em>safety</em></span>
+          </a>
+          <a class="travel-item" href="https://www.dextools.io/app/en/solana/pair-explorer/8UFARHzuW1JkgEhDx67WqTdG8TpnUHfXVGEB9pdMjgn" target="_blank" rel="noopener" aria-label="DexTools">
+            <span class="travel-logo"><i>DT</i><img src="./assets/sol/dextools.png" alt="DexTools" loading="lazy" onerror="this.remove()"></span>
+            <span>DexTools<em>charts</em></span>
+          </a>
+          <a class="travel-item" href="https://app.bubblemaps.io/sol/token/8UFARHzuW1JkgEhDx67WqTdG8TpnUHfXVGEB9pdMjgn" target="_blank" rel="noopener" aria-label="Bubblemaps">
+            <span class="travel-logo"><i>BM</i><img src="./assets/sol/bubblemaps.png" alt="Bubblemaps" loading="lazy" onerror="this.remove()"></span>
+            <span>Bubblemaps<em>holders</em></span>
+          </a>
+          <!-- To replace a placeholder with a real logo: save the image as
+               assets/sol/<name>.png  (gmgn / padre / axiom / pumpfun / dexscreener /
+               geckoterminal / rugcheck / dextools / bubblemaps) — 128x128 PNG works best.
+               Nothing else needs editing; if the file is missing the letters stay. -->
         </div>
-        <!-- swap a .travel-logo emoji for a real <img> when partner art arrives -->
       </div>
     </div>
   </section>
@@ -510,6 +533,8 @@
         </div>
       </div>
     </div>
+  </section>
+
   <!-- ===== Panda zoos ===== -->
   <section class="block" id="zoos">
     <div class="wrap">

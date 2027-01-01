@@ -79,6 +79,8 @@
       this.time = 0;
       this.over = false;
       this.paused = false;
+      this.squadWiped = false;
+      this.livesEnabled = true;
       this.wave = 0;
       this.lastWave = 0;
       this.waveQuota = 0;
@@ -451,6 +453,15 @@
       this.pushEvent({ type: 'down', id: p.id, x: p.x, y: p.y, color: '#FF2D95' });
       this.pushFeed(p.name + ' DOWNED · ' + source, '#FF2D95', 'down');
       if (this.players.every(x => x.downed)) {
+        /* Lives system: hand control back to the host page so it can spend a
+           life and revive the squad, or open the out-of-lives ad panel. */
+        if (this.livesEnabled) {
+          this.squadWiped = true;
+          this.paused = true;
+          this.pushEvent({ type: 'squaddown', x: p.x, y: p.y });
+          this.pushFeed('SQUAD DOWN · SPENDING A LIFE', '#E8C67A', 'down');
+          return;
+        }
         this.over = true;
         this.pushEvent({ type: 'gameover', wave: this.wave, coin: this.totalCoin });
         this.pushFeed('SQUAD WIPED · RUN COMPLETE', '#FF2D95', 'over');
