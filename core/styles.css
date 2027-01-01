@@ -61,10 +61,11 @@ button, input, select, textarea { font-family: inherit; }
 
 .lobby-main {
   position: relative; z-index: 1; flex: 1; min-height: 0;
-  display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 48px;
+  display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 48px;
   padding: 18px 44px 14px; max-width: 1600px; width: 100%; margin: 0 auto;
 }
-.hero { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.hero { display: flex; flex-direction: column; justify-content: safe center; min-width: 0; min-height: 0; overflow-y: auto; padding-right: 4px; scrollbar-width: none; }
+.hero::-webkit-scrollbar { width: 0; height: 0; }
 .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; color: var(--cyan); margin-bottom: 18px; }
 .hero h1 { font-size: clamp(42px, 4.9vw, 72px); line-height: 1.05; font-weight: 900; letter-spacing: -.02em; margin-bottom: 20px; }
 .hero h1 em { font-style: normal; background: linear-gradient(100deg, var(--cyan) 0%, #B6F6FF 35%, var(--magenta) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -80,7 +81,7 @@ button, input, select, textarea { font-family: inherit; }
 .law-item i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
 .hero-quote { margin-top: 28px; font-size: 14px; color: #C9D4E0; letter-spacing: .04em; border-left: 2px solid var(--magenta); padding-left: 14px; }
 
-.setup { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; padding-right: 4px; }
+.setup { display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; overflow-y: auto; padding-right: 4px; }
 .setup::-webkit-scrollbar { width: 4px; }
 .setup::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 2px; }
 .setup-panel { border: 1px solid var(--line); background: rgba(16, 21, 29, 0.72); padding: 8px 13px; }
@@ -108,7 +109,7 @@ button, input, select, textarea { font-family: inherit; }
   color: var(--text); font-size: 13px; outline: none;
 }
 .input-row input:focus, .filter-row select:focus { border-color: var(--cyan); }
-.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .form-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 11px; color: var(--muted); }
 .form-grid select, .filter-row select {
   height: 36px; padding: 0 10px; background: rgba(7,9,13,.85);
@@ -121,7 +122,7 @@ button, input, select, textarea { font-family: inherit; }
 .slot-tabs { display: flex; gap: 3px; }
 .slot-tabs button { border: 1px solid var(--line); background: rgba(7,9,13,.7); color: var(--muted); font-family: var(--mono); font-size: 9px; padding: 2px 7px; cursor: pointer; }
 .slot-tabs button.sel { border-color: var(--cyan); color: var(--cyan); background: rgba(0,229,255,.12); }
-.char-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.char-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .char-card {
   border: 1px solid var(--line); background: rgba(7,9,13,.6); padding: 10px 12px;
   cursor: pointer; transition: .16s; position: relative; text-align: left; color: var(--text);
@@ -141,7 +142,7 @@ button, input, select, textarea { font-family: inherit; }
 .char-detail .quote { color: var(--text); }
 .char-detail .specs { font-family: var(--mono); color: var(--cyan); white-space: nowrap; }
 
-.map-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.map-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .map-card {
   border: 1px solid var(--line); background: rgba(7,9,13,.6); padding: 6px 8px;
   cursor: pointer; text-align: left; color: var(--text); transition: .16s;
@@ -157,7 +158,7 @@ button, input, select, textarea { font-family: inherit; }
 .map-info b { display: block; font-size: 12px; margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .map-info small { display: none; }
 
-.diff-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.diff-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
 .diff-card { border: 1px solid var(--line); background: rgba(7,9,13,.6); padding: 9px 10px; cursor: pointer; text-align: left; color: var(--text); transition: .16s; }
 .diff-card:hover { border-color: rgba(255,255,255,.35); }
 .diff-card.sel { border-color: var(--dc); background: rgba(255,255,255,.05); box-shadow: inset 0 -3px 0 var(--dc); }
@@ -186,6 +187,12 @@ button, input, select, textarea { font-family: inherit; }
 .start-btn:hover { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 0 36px rgba(0,229,255,.32); }
 .start-sub { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; opacity: .75; }
 
+/* first-screen CTA in the hero, visible without scrolling */
+.hero-cta { margin: 24px 0 6px; display: flex; flex-direction: column; gap: 10px; max-width: 430px; }
+.hero-cta .start-btn { height: 58px; font-size: 17px; }
+.hero-cta .cta-note { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+.hero-cta .cta-note b { color: var(--gold); font-weight: 600; }
+
 .mini-btn {
   flex: none; padding: 0 14px; height: 36px; cursor: pointer;
   border: 1px solid var(--cyan); background: rgba(0,229,255,.12); color: var(--cyan);
@@ -203,7 +210,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 /* Leaderboard / Link / Controls */
-.career-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.career-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .career-stat { background: rgba(7,9,13,.65); border: 1px solid var(--line); padding: 10px; }
 .career-stat b { display: block; font-family: var(--mono); font-size: 22px; color: var(--gold); }
 .career-stat span { display: block; font-family: var(--mono); font-size: 8px; letter-spacing: .1em; color: var(--muted); margin-top: 3px; }
@@ -323,8 +330,26 @@ kbd { display: inline-block; font-family: var(--mono); font-size: 10px; color: v
 .over-grid span { display: block; font-family: var(--mono); font-size: 9px; color: var(--muted); letter-spacing: .1em; margin-top: 3px; }
 .saved-note { margin-top: 12px; font-family: var(--mono); font-size: 10px; color: var(--acid); }
 
+/* short screens: keep the whole lobby hero inside one fold, no overlap with the ad bar */
+@media (max-height: 900px) and (min-width: 1051px) {
+  .hero h1 { font-size: clamp(36px, 4.2vw, 58px); margin-bottom: 14px; }
+  .eyebrow { margin-bottom: 12px; }
+  .hero-cta { margin: 18px 0 4px; }
+  .hero-stats { margin: 14px 0 12px; padding: 10px 0; }
+  .stat b { font-size: 24px; }
+  .hero-quote { margin-top: 16px; }
+  .color-law { gap: 6px; }
+}
+@media (max-height: 780px) and (min-width: 1051px) {
+  .hero h1 { font-size: clamp(30px, 3.6vw, 46px); }
+  .lead { font-size: 13.5px; line-height: 1.7; }
+  .hero-cta .start-btn { height: 52px; font-size: 15px; }
+  .hero-quote, .color-law { display: none; }
+}
+
 @media (max-width: 1050px) {
   .lobby-main { grid-template-columns: 1fr; gap: 20px; padding: 18px 20px; overflow-y: auto; }
+  .hero { overflow-y: visible; justify-content: flex-start; }
   .hero h1 { font-size: 40px; }
   .hero-stats { margin: 16px 0; }
   .lobby-foot { padding: 0 16px; font-size: 9px; justify-content: center; }
@@ -357,6 +382,7 @@ kbd { display: inline-block; font-family: var(--mono); font-size: 10px; color: v
 
 /* ================= ADS ================= */
 .ad-bar { position: relative; z-index: 1; padding: 0 44px 10px; flex: 0 0 auto; }
+.ad-bar .ad-slot { min-height: 0; }
 .ad-slot {
   position: relative; border: 1px solid var(--line); background: rgba(7,9,13,.62);
   padding: 7px 10px 9px; min-height: 62px; overflow: hidden;
@@ -371,6 +397,9 @@ kbd { display: inline-block; font-family: var(--mono); font-size: 10px; color: v
 }
 .ad-slot ins.adsbygoogle { display: block; min-width: 0; }
 .ad-slot.no-fill { display: none; }
+/* collapse the whole sponsor box when AdSense reports the unit unfilled (no empty gap steals the lobby) */
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
+.ad-bar:has(.ad-slot[data-ad="lobby"] ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
 
 .ad-in-modal { margin-top: 16px; min-height: 250px; display: flex; flex-direction: column; justify-content: center; }
 .ad-in-modal ins.adsbygoogle { min-height: 210px; }

@@ -633,6 +633,8 @@
     $('p2Name').addEventListener('input', e => cfg.p2Name = e.target.value.trim() || 'P2');
     $('schemeSelect').addEventListener('change', e => input.setScheme(e.target.value));
     $('startBtn').addEventListener('click', () => startHostGame(false));
+    window.PPCStartGame = startHostGame;
+    if ($('heroStartBtn')) $('heroStartBtn').addEventListener('click', () => startHostGame(false));
     $('pauseBtn').addEventListener('click', togglePause);
     $('resumeBtn').addEventListener('click', togglePause);
     $('abortBtn').addEventListener('click', () => {
