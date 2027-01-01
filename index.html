@@ -234,6 +234,15 @@
     .travel-sol code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--muted); background: rgba(20,83,45,.07); border-radius: 6px; padding: 4px 8px; word-break: break-all; }
     .travel-sol .travel-sym { font-size: 12px; font-weight: 700; letter-spacing: .03em; color: #fff; background: var(--green); border-radius: 999px; padding: 4px 11px; line-height: 1; user-select: none; -webkit-user-select: none; }
     .travel-sol .travel-sym:hover { filter: brightness(1.08); }
+    /* token band: centered column, full-width wrapping copy, no dead space on the right */
+    .travel.travel-token-band { flex-direction: column; align-items: center; text-align: center; gap: 24px; padding: 32px 34px 30px; }
+    .travel-token-band .travel-copy { flex: 0 1 auto; width: 100%; max-width: 74ch; display: flex; flex-direction: column; align-items: center; }
+    .travel-token-band .travel-copy h3 { margin-bottom: 10px; }
+    .travel-token-band .travel-copy p { max-width: 100%; width: 100%; text-wrap: pretty; }
+    .travel-token-band .travel-mini { margin-top: 10px; }
+    .travel-token-band .travel-sol { justify-content: center; margin-top: 18px; width: 100%; }
+    .travel-token-band .travel-list { margin-left: 0; justify-content: center; width: 100%; gap: 18px 20px; }
+    .travel-token-band .travel-item { width: 92px; }
     @media (max-width: 940px) {
       .zoo-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
       .pillars { padding-top: 46px; }
